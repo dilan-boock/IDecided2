@@ -2,145 +2,144 @@ package zenn.dilan.idecided
 
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
-import android.animation.ObjectAnimator
-import android.content.Intent
-import android.media.MediaPlayer
+import android.animation.ValueAnimator
+import android.content.Context
 import android.os.Bundle
-import android.util.Log
+import android.os.Handler
+import android.os.Looper
 import android.view.View
+import android.view.animation.DecelerateInterpolator
 import android.widget.Button
-import android.widget.ImageButton
-import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import zenn.dilan.idecided.fragments.DialogFragmentInfo
-import java.io.IOException
+import zenn.dilan.idecided.model.Daily
+import zenn.dilan.idecided.model.Tools
+import zenn.dilan.idecided.widget.WheelView
+import java.util.Random
 
 class Fortuna : AppCompatActivity() {
-    private lateinit var mPlayer: MediaPlayer
-    private var isSoundEnabled = false
+
+    private var spinning = false
+    private var soundLength = 0
+    private var wheelAnim: ValueAnimator? = null
+    private var pendingSector = 1
+    private val handler = Handler(Looper.getMainLooper())
+    private val openSheet = Runnable {
+        if (isFinishing || isDestroyed) return@Runnable
+        findViewById<Button>(R.id.but_f).isEnabled = true
+        spinning = false
+        showSheet(pendingSector)
+    }
+
+    override fun attachBaseContext(newBase: Context) {
+
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
+
+    }
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_fortuna)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(0, bars.top, 0, bars.bottom)
             insets
         }
 
-        val button_active: Button = findViewById<Button>(R.id.but_f)
-        val button_sound: ImageButton = findViewById<ImageButton>(R.id.sound_f)
-        val button_home: TextView = findViewById<TextView>(R.id.home_f)
-        mPlayer= MediaPlayer.create(this, R.raw.fort)
-
-        button_sound.setImageResource(R.drawable.sound_on)
-        button_active.setOnClickListener(this::shakeAnimations)
-        button_sound.setOnClickListener(this::toggleSound)
-        button_home.setOnClickListener(this::button_homeClick)
-
-    }
-    private fun button_homeClick(view: View?) {
-        if (mPlayer.isPlaying) {
-            mPlayer.stop()
+        findViewById<View>(R.id.home_f).setOnClickListener {
+            handler.removeCallbacks(openSheet)
+            wheelAnim?.cancel()
+            Sound.stopAll()
+            finish()
         }
-        val intent = Intent(this, MainActivity::class.java)
-        startActivity(intent)
-        finish()
+        findViewById<View>(R.id.sound_f).setOnClickListener { toggleSound() }
+        updateSoundIcon()
+        findViewById<Button>(R.id.but_f).setOnClickListener { spin() }
+
+        findViewById<WheelView>(R.id.wheelOverlay).angle = -90f
     }
-    private fun shakeAnimations(view: View){
-        val button_active: Button = findViewById<Button>(R.id.but_f)
 
-        val image: ImageView = findViewById<ImageView>(R.id.fortuna)
+    private fun toggleSound() {
+        Sound.setMuted(this, !Sound.isMuted(this))
+        updateSoundIcon()
+    }
 
-        val random = (1..8).random()
-        val target = random * 45f
+    private fun updateSoundIcon() {
+        findViewById<TextView>(R.id.sound_f).text =
+            if (Sound.isMuted(this)) getString(R.string.sound_off_label) else getString(R.string.sound_on_label)
+    }
 
-        val rotationAnimator = ObjectAnimator.ofFloat(image, "rotation", 0f, target)
-        rotationAnimator.setDuration(200)
-        rotationAnimator.repeatCount = 10
+    private fun sectorAngle(sector: Int): Float = -90f + (sector - 1) * 45f
 
-        rotationAnimator.addUpdateListener { // Задаем обновление угла вращения в каждом шаге анимации
-            val animatedValue = it.animatedValue as Float
-            image.rotation = animatedValue
+    private fun spin() {
+        if (spinning) return
+        spinning = true
+        handler.removeCallbacks(openSheet)
+        val button = findViewById<Button>(R.id.but_f)
+        button.isEnabled = false
+        val wheel = findViewById<WheelView>(R.id.wheelOverlay)
+
+        pendingSector = Random().nextInt(8) + 1
+        val finishAngle = sectorAngle(pendingSector)
+        val startAngle = wheel.angle
+        val turns = 4
+        val total = finishAngle + turns * 360f
+        val from = startAngle - 360f * (((startAngle - finishAngle) / 360f).toInt() + 1).coerceAtLeast(1).let { 0 } - 0f
+        val begin = finishAngle - 360f
+        val distance = total - begin
+
+        if (soundLength <= 0) soundLength = Sound.duration(this, R.raw.sound_koleso)
+        val duration = if (soundLength > 0) soundLength.toLong() else 3000L
+
+        val anim = ValueAnimator.ofFloat(0f, distance).apply {
+            this.duration = duration
+            interpolator = DecelerateInterpolator(1.6f)
         }
-
-        rotationAnimator.addListener(object : AnimatorListenerAdapter() { // Установите слушатель анимации для кнопки
+        anim.addUpdateListener {
+            wheel.angle = begin + (it.animatedValue as Float)
+        }
+        anim.addListener(object : AnimatorListenerAdapter() {
             override fun onAnimationEnd(animation: Animator) {
-                super.onAnimationEnd(animation)
-                mPlayer.stop()
-                GlobalScope.launch {
-                    delay(400)
-
-                }
-                button_active.isEnabled = true // Активируйте кнопку после завершения анимации
-                button_active.isSelected = false
-                view?.let {
-                    val buttonId = it.id // Получаем ID кнопки
-                    val infoFragment = DialogFragmentInfo()
-
-                    // Создаём Bundle и добавляем ID кнопки
-                    val bundle = Bundle().apply {
-                        putInt("buttonId", buttonId)
-                        putInt("random", random)
-                    }
-
-                    // Устанавливаем Bundle в фрагмент
-                    infoFragment.arguments = bundle
-
-                    // Отображаем фрагмент
-                    val manager = supportFragmentManager
-                    infoFragment.show(manager, "infoFragment")
-                }
+                wheel.angle = finishAngle
+                wheel.selected = pendingSector
+                findViewById<TextView>(R.id.cardPosition).visibility = View.INVISIBLE
             }
         })
-
-
-        // Сброс MediaPlayer перед воспроизведением
-        if (mPlayer.isPlaying) {
-            mPlayer.stop()
-        }
-        mPlayer.reset()
-        mPlayer.seekTo(0) // Сброс позиции воспроизведения
-        try {
-            val assetFileDescriptor = resources.openRawResourceFd(R.raw.fort)
-            mPlayer.setDataSource(assetFileDescriptor.fileDescriptor, assetFileDescriptor.startOffset, assetFileDescriptor.length)
-            assetFileDescriptor.close()
-        } catch (e: IOException) {
-            Log.e("MediaPlayer", "Error setting data source", e)
-            return
-        }
-        mPlayer.setOnPreparedListener {
-            if (!isSoundEnabled) {
-                mPlayer.start() // Запуск воспроизведения после подготовки
-            }
-        }
-        try {
-            mPlayer.prepareAsync() // Асинхронная подготовка
-        } catch (e: IllegalStateException) {
-            Log.e("MediaPlayer", "IllegalStateException: ${e.message}")
-            e.printStackTrace()
-        }
-
-        rotationAnimator.start() // Запускаем анимацию
-        button_active.isEnabled = false //Выключаем кнопку, на время анимации
-        button_active.isSelected = true
-
+        findViewById<TextView>(R.id.cardPosition).visibility = View.INVISIBLE
+        wheel.selected = 0
+        findViewById<TextView>(R.id.cardPosition).visibility = View.INVISIBLE
+        wheel.angle = begin
+        wheelAnim = anim
+        Sound.play(this, R.raw.sound_koleso)
+        anim.start()
+        handler.postDelayed(openSheet, duration + HOLD_AFTER_SOUND)
     }
 
-    private fun toggleSound(view: View){
-        val button_sound: ImageButton = findViewById<ImageButton>(R.id.sound_f)
-        isSoundEnabled = !isSoundEnabled
-        if (isSoundEnabled) {
-            button_sound.setImageResource(R.drawable.sound_off) // Установите иконку звука выключенного
-        } else {
-            button_sound.setImageResource(R.drawable.sound_on)  // Установите иконку звука включенного
+    private fun showSheet(sector: Int) {
+        val f = DialogFragmentInfo()
+        f.arguments = Bundle().apply {
+            putString("tool", Tools.TOOL_FORTUNA)
+            putString("title", getString(R.string.but4))
+            putString("body", Daily.sectorText(this@Fortuna, sector))
+            putInt("imageRes", R.drawable.koleso)
+            putInt("cardIndex", sector)
         }
+        f.show(supportFragmentManager, "wheel")
+    }
+
+    override fun onDestroy() {
+        handler.removeCallbacks(openSheet)
+        if (isFinishing) Sound.stopAll()
+        super.onDestroy()
+    }
+
+    companion object {
+        private const val HOLD_AFTER_SOUND = 1000L
     }
 }

@@ -1,6 +1,7 @@
 package zenn.dilan.idecided
 
 import android.content.Intent
+import android.content.Context
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageButton
@@ -11,6 +12,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import zenn.dilan.idecided.fragments.BoxFragment
 import zenn.dilan.idecided.fragments.DialogFragmentAdd
+import zenn.dilan.idecided.fragments.DialogFragmentQuestion
 
 class Quadrat : AppCompatActivity() {
     val fragmentA = BoxFragment()
@@ -23,18 +25,25 @@ class Quadrat : AppCompatActivity() {
 
     private var textBut: TextView? = null
 
+    override fun attachBaseContext(newBase: Context) {
+
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
+
+    }
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_quadrat)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, maxOf(systemBars.bottom, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom))
             insets
         }
 
-        val butBack: ImageButton = findViewById(R.id.back)
-        val butNext: ImageButton = findViewById(R.id.next)
+        val butBack: View = findViewById(R.id.back)
+        val butNext: View = findViewById(R.id.next)
         val button_home: TextView = findViewById<TextView>(R.id.home_but)
         textBut = findViewById(R.id.textBut)
 
@@ -76,12 +85,34 @@ class Quadrat : AppCompatActivity() {
         }
         fragmentD.arguments = argsD
 
+        askQuestion()
+
         supportFragmentManager.beginTransaction()
             .replace(R.id.fragmentQuadrat, currentFragment)
             .commit()
 
     }
 
+
+    @Deprecated("Deprecated in Java")
+    private fun askQuestion() {
+        val vm = androidx.lifecycle.ViewModelProvider(this).get(zenn.dilan.idecided.fragments.SharedViewModel::class.java)
+        if (vm.quadratQuestion.isNotEmpty()) return
+        if (supportFragmentManager.findFragmentByTag("question") != null) return
+        val dialog = DialogFragmentQuestion()
+        dialog.setOnQuestionReady { text ->
+            vm.quadratQuestion = text
+            (currentFragment as? BoxFragment)?.let { frag ->
+                frag.view?.let { frag.bindQuestion(it) }
+            }
+        }
+        dialog.show(supportFragmentManager, "question")
+    }
+
+    override fun onBackPressed() {
+        startActivity(Intent(this, MainActivity::class.java))
+        finish()
+    }
 
     private fun onbutBack(view: View?) {
         if (currentFragmentIndex > 0) {
@@ -98,8 +129,8 @@ class Quadrat : AppCompatActivity() {
     }
 
     private fun updateFragment() {
-        val butBack: ImageButton = findViewById(R.id.back)
-        val butNext: ImageButton = findViewById(R.id.next)
+        val butBack: View = findViewById(R.id.back)
+        val butNext: View = findViewById(R.id.next)
 
         // Обновляем текст кнопки
         textBut?.text = "${currentFragmentIndex + 1}/${fragments.size}"

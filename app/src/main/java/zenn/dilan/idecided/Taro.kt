@@ -2,157 +2,158 @@ package zenn.dilan.idecided
 
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
-import android.animation.ObjectAnimator
-import android.content.Intent
-import android.media.MediaPlayer
+import android.animation.ValueAnimator
+import android.content.Context
 import android.os.Bundle
-import android.util.Log
+import android.os.Handler
+import android.os.Looper
 import android.view.View
+import android.view.animation.LinearInterpolator
 import android.widget.Button
-import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import zenn.dilan.idecided.fragments.DialogFragmentInfo
-import java.io.IOException
+import zenn.dilan.idecided.model.Tarot
+import zenn.dilan.idecided.model.Tools
+import zenn.dilan.idecided.widget.ShuffleView
+import java.util.Random
+import kotlin.math.floor
 
 class Taro : AppCompatActivity() {
-    private lateinit var mPlayer: MediaPlayer
-    private var isSoundEnabled = false
+
+    private var busy = false
+    private var card: Tarot.Card? = null
+    private var reversed = false
+    private var soundLength = 0
+    private var shuffleAnim: ValueAnimator? = null
+    private val handler = Handler(Looper.getMainLooper())
+    private val openSheet = Runnable {
+        if (isFinishing || isDestroyed) return@Runnable
+        findViewById<Button>(R.id.pull).isEnabled = true
+        busy = false
+        showResult()
+    }
+
+    override fun attachBaseContext(newBase: Context) {
+
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
+
+    }
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_taro)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(0, bars.top, 0, bars.bottom)
             insets
         }
 
-        val button_active: Button = findViewById<Button>(R.id.but_t)
-        val button_sound: ImageButton = findViewById<ImageButton>(R.id.sound_t)
-        val button_home: TextView = findViewById<TextView>(R.id.home_t)
-
-        button_sound.setImageResource(R.drawable.sound_on)
-        button_active.setOnClickListener(this::shakeAnimations)
-        button_sound.setOnClickListener(this::toggleSound)
-        button_home.setOnClickListener(this::button_homeClick)
-
-        mPlayer= MediaPlayer.create(this, R.raw.sound_taro)
-
-    }
-    private fun button_homeClick(view: View?) {
-        if (mPlayer.isPlaying) {
-            mPlayer.stop()
+        findViewById<View>(R.id.back).setOnClickListener {
+            handler.removeCallbacks(openSheet)
+            shuffleAnim?.cancel()
+            Sound.stopAll()
+            finish()
         }
-        val intent = Intent(this, MainActivity::class.java)
-        startActivity(intent)
-        finish()
+        findViewById<View>(R.id.sound).setOnClickListener { toggleSound() }
+        updateSoundIcon()
+
+        findViewById<Button>(R.id.pull).setOnClickListener { draw() }
     }
-    private fun shakeAnimations(view: View){
-        val button_active: Button = findViewById<Button>(R.id.but_t)
 
-        val image: ImageView = findViewById<ImageView>(R.id.taro)
+    private fun toggleSound() {
+        Sound.setMuted(this, !Sound.isMuted(this))
+        updateSoundIcon()
+    }
 
-        val rotationAnimator = ObjectAnimator.ofFloat(image, "alpha", 0f, 1f)
-        rotationAnimator.setDuration(400)
-        rotationAnimator.repeatCount = 10
+    private fun updateSoundIcon() {
+        val sound = findViewById<TextView>(R.id.sound)
+        sound.text = if (Sound.isMuted(this)) getString(R.string.sound_off_label)
+        else getString(R.string.sound_on_label)
+    }
 
-        rotationAnimator.addListener(object : AnimatorListenerAdapter() { // Установите слушатель анимации для кнопки
-            var currentRepeat = 0
+    private fun draw() {
+        if (busy) return
+        busy = true
+        handler.removeCallbacks(openSheet)
+        val button = findViewById<Button>(R.id.pull)
+        button.isEnabled = false
 
-            override fun onAnimationRepeat(animation: Animator) {
-                currentRepeat++
-                // Меняем ресурс изображения при каждом повторении
-                when (currentRepeat) {
-                    1 -> image.setImageResource(R.drawable.shirt1)
-                    2 -> image.setImageResource(R.drawable.shirt2)
-                    3 -> image.setImageResource(R.drawable.shirt3)
-                    4 -> image.setImageResource(R.drawable.shirt4)
-                    5 -> image.setImageResource(R.drawable.shirt5)
-                    6 -> image.setImageResource(R.drawable.shirt6)
-                    7 -> image.setImageResource(R.drawable.shirt1)
-                    8 -> image.setImageResource(R.drawable.shirt2)
-                    9 -> image.setImageResource(R.drawable.shirt3)
-                    10 -> image.setImageResource(R.drawable.shirt4)
-                    // Добавьте дополнительные ресурсы по мере необходимости
-                }
-            }
+        val image = findViewById<ImageView>(R.id.taro)
+        val shuffle = findViewById<ShuffleView>(R.id.shuffle)
+        findViewById<View>(R.id.hiddenCard).visibility = View.INVISIBLE
+
+        val picked = Tarot.cards[Random().nextInt(Tarot.cards.size)]
+        card = picked
+        reversed = Random().nextInt(11) in 1..5
+
+        if (soundLength <= 0) soundLength = Sound.duration(this, R.raw.sound_taro)
+        val duration = if (soundLength > 0) soundLength.toLong() else 4000L
+        val cycles = (duration / 1100L).coerceAtLeast(1L).toInt()
+
+        image.visibility = View.INVISIBLE
+        shuffle.phase = 0f
+        shuffle.visibility = View.VISIBLE
+
+        val anim = ValueAnimator.ofFloat(0f, cycles.toFloat()).apply {
+            this.duration = duration
+            interpolator = LinearInterpolator()
+        }
+        anim.addUpdateListener {
+            val v = it.animatedValue as Float
+            shuffle.phase = v - floor(v)
+        }
+        anim.addListener(object : AnimatorListenerAdapter() {
             override fun onAnimationEnd(animation: Animator) {
-                super.onAnimationEnd(animation)
-                mPlayer.stop()
-                GlobalScope.launch {
-                    delay(400)
-
-                }
-                button_active.isEnabled = true // Активируйте кнопку после завершения анимации
-                button_active.isSelected = false
-                view?.let {
-                    val buttonId = it.id // Получаем ID кнопки
-                    val infoFragment = DialogFragmentInfo()
-
-                    // Создаём Bundle и добавляем ID кнопки
-                    val bundle = Bundle().apply {
-                        putInt("buttonId", buttonId)
-                    }
-
-                    // Устанавливаем Bundle в фрагмент
-                    infoFragment.arguments = bundle
-
-                    // Отображаем фрагмент
-                    val manager = supportFragmentManager
-                    infoFragment.show(manager, "infoFragment")
-                }
+                shuffle.visibility = View.INVISIBLE
+                image.visibility = View.VISIBLE
+                image.rotationY = 0f
+                image.translationX = 0f
+                image.translationY = 0f
+                image.scaleX = 1f
+                image.scaleY = 1f
+                image.setImageResource(picked.imageRes)
+                image.rotation = if (reversed) 180f else 0f
+                val title = findViewById<TextView>(R.id.cardTitle)
+                title.text = getString(picked.titleRes)
             }
         })
-
-
-        // Сброс MediaPlayer перед воспроизведением
-        if (mPlayer.isPlaying) {
-            mPlayer.stop()
-        }
-        mPlayer.reset()
-        mPlayer.seekTo(0) // Сброс позиции воспроизведения
-        try {
-            val assetFileDescriptor = resources.openRawResourceFd(R.raw.sound_taro)
-            mPlayer.setDataSource(assetFileDescriptor.fileDescriptor, assetFileDescriptor.startOffset, assetFileDescriptor.length)
-            assetFileDescriptor.close()
-        } catch (e: IOException) {
-            Log.e("MediaPlayer", "Error setting data source", e)
-            return
-        }
-        mPlayer.setOnPreparedListener {
-            if (!isSoundEnabled) {
-                mPlayer.start() // Запуск воспроизведения после подготовки
-            }
-        }
-        try {
-            mPlayer.prepareAsync() // Асинхронная подготовка
-        } catch (e: IllegalStateException) {
-            Log.e("MediaPlayer", "IllegalStateException: ${e.message}")
-            e.printStackTrace()
-        }
-
-        rotationAnimator.start() // Запускаем анимацию
-        button_active.isEnabled = false //Выключаем кнопку, на время анимации
-        button_active.isSelected = true
-
+        shuffleAnim = anim
+        Sound.play(this, R.raw.sound_taro)
+        anim.start()
+        handler.postDelayed(openSheet, duration + HOLD_AFTER_SOUND)
     }
 
-    private fun toggleSound(view: View){
-        val button_sound: ImageButton = findViewById<ImageButton>(R.id.sound_m)
-        isSoundEnabled = !isSoundEnabled
-        if (isSoundEnabled) {
-            button_sound.setImageResource(R.drawable.sound_off) // Установите иконку звука выключенного
-        } else {
-            button_sound.setImageResource(R.drawable.sound_on)  // Установите иконку звука включенного
+    private fun showResult() {
+        val c = card ?: return
+        val f = DialogFragmentInfo()
+        f.arguments = Bundle().apply {
+            putString("tool", Tools.TOOL_TARO)
+            putString("title", getString(c.titleRes))
+            putString(
+                "body",
+                getString(if (reversed) c.reversedRes else c.uprightRes)
+            )
+            putInt("imageRes", c.imageRes)
+            putInt("cardIndex", c.index)
+            putBoolean("reversed", reversed)
         }
+        f.show(supportFragmentManager, "tarot")
     }
 
+    override fun onDestroy() {
+        handler.removeCallbacks(openSheet)
+        if (isFinishing) Sound.stopAll()
+        super.onDestroy()
+    }
+
+    companion object {
+        private const val HOLD_AFTER_SOUND = 1000L
+    }
 }

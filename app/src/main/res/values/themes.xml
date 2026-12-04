@@ -1,49 +1,152 @@
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Base application theme. -->
 
-    <style name="Theme.IDecided" parent="Theme.AppCompat.DayNight.NoActionBar">
-        <item name="android:background">@color/fon</item>
-        <item name="android:textColor">@color/white</item>
-        <item name="android:textSize">40sp</item>
-        <item name="android:fontFamily">@font/rosarium</item>
-        <item name="android:statusBarColor">@color/white</item>
-        <item name="android:buttonStyle">@style/CustomButton</item>
-        <item name="android:ratingBarStyle">@style/CustomRatingBar</item>
+    <style name="Theme.IDecided" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:statusBarColor">@color/void_bg</item>
+        <item name="android:navigationBarColor">@color/void_bg</item>
+        <item name="android:windowBackground">@color/void_bg</item>
+        <item name="android:textViewStyle">@style/Style.Text</item>
         <item name="android:editTextStyle">@style/CustomEditText</item>
+        <item name="android:ratingBarStyle">@style/CustomRatingBar</item>
+        <item name="colorPrimary">@color/gold</item>
+        <item name="colorAccent">@color/gold</item>
+        <item name="colorControlNormal">@color/gold_soft</item>
+        <item name="colorControlActivated">@color/gold_soft</item>
+    </style>
+
+    <style name="Style.Text" parent="@android:style/Widget.TextView">
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Font.Decor" parent="">
+        <item name="fontFamily">@font/rosarium</item>
+    </style>
+
+    <style name="Style.SectionTitle" parent="">
+        <item name="android:textColor">#E6DFCC</item>
+        <item name="android:fontFamily">@font/rosarium</item>
+        <item name="android:textSize">27sp</item>
+        <item name="android:letterSpacing">0.03</item>
+    </style>
+
+    <style name="Style.SectionMeta" parent="">
+        <item name="android:textColor">#5F584B</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.12</item>
+    </style>
+
+    <style name="Style.MiniKicker" parent="">
+        <item name="android:textColor">#7D6A35</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.15</item>
+    </style>
+
+    <style name="Style.MiniTitle" parent="">
+        <item name="android:textColor">#EDE6D5</item>
+        <item name="android:fontFamily">@font/rosarium</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <style name="Style.NavBack" parent="">
+        <item name="android:textColor">@color/dim</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.14</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
+    <style name="Style.Meta" parent="">
+        <item name="android:textColor">#7D6A35</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.2</item>
     </style>
 
     <style name="CustomButton">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:textColor">@color/black</item>
-        <item name="android:textSize">30sp</item>
-        <item name="android:background">@drawable/button</item>
-        <item name="android:padding">10dp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:background">@drawable/panel_bg</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:textAllCaps">false</item>
     </style>
 
-    <style name="CustomDialog">
-        <item name="android:background">@color/transparent</item>
+    <style name="Style.PrimaryButton" parent="@android:style/Widget.Button">
+        <item name="android:textColor">#120F09</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">@font/rosarium</item>
+        <item name="android:background">@drawable/btn_primary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:padding">14dp</item>
+    </style>
+
+    <style name="Style.SheetButton" parent="@android:style/Widget.Button">
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@font/rosarium</item>
+        <item name="android:background">@drawable/sheet_button_bg</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:padding">12dp</item>
+    </style>
+
+    <style name="Style.SheetButtonPrimary" parent="Style.SheetButton">
+        <item name="android:textColor">#120F09</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:background">@drawable/btn_primary</item>
+    </style>
+
+    <style name="Style.Title" parent="">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:fontFamily">@font/rosarium</item>
+        <item name="android:textSize">32sp</item>
+    </style>
+
+    <style name="Style.Kicker" parent="">
+        <item name="android:textColor">@color/dim</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0.22</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="Style.Body" parent="">
+        <item name="android:textColor">@color/ink_dim</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:lineSpacingMultiplier">1.55</item>
+    </style>
+
+    <style name="CustomDialog" parent="@android:style/Theme.Dialog">
+        <item name="android:windowBackground">@color/transparent</item>
         <item name="android:backgroundDimEnabled">true</item>
-        <item name="android:backgroundDimAmount">0.5</item>
-        <item name="android:buttonStyle">@style/CustomButton</item>
+        <item name="android:backgroundDimAmount">0.85</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
     </style>
 
     <style name="CustomRatingBar" parent="@android:style/Widget.RatingBar">
         <item name="android:progressDrawable">@drawable/custom_rating</item>
         <item name="android:left">10dp</item>
-        <item name="android:minHeight">40dip</item>
-        <item name="android:maxHeight">40dip</item>
-        <item name="android:windowNoTitle">true</item>
-        <item name="android:windowIsTranslucent">true</item>
-        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:minHeight">44dip</item>
+        <item name="android:maxHeight">44dip</item>
     </style>
 
-    <style name="CustomEditText" parent="@android:style/Widget.RatingBar">
-        <item name="android:textColor">@color/black</item>
-        <item name="android:textSize">30sp</item>
-        <item name="android:background">@drawable/button</item>
-        <item name="android:padding">10dp</item>
-        <item name="android:windowBackground">@android:color/transparent</item>
+    <style name="CustomEditText" parent="@android:style/Widget.EditText">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColorHint">@color/dim</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:background">@drawable/field_bg</item>
+        <item name="android:padding">12dp</item>
     </style>
 
 </resources>

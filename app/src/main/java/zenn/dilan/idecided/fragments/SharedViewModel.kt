@@ -9,6 +9,8 @@ class SharedViewModel : ViewModel() {
     val dataQuadratMinus1 = mutableListOf<Pair<String?, Float?>>()
     val dataQuadratMinus2 = mutableListOf<Pair<String?, Float?>>()
     val dataQuadratPlus2 = mutableListOf<Pair<String?, Float?>>()
+    var listQuestion: String = ""
+    var quadratQuestion: String = ""
 }
 
 

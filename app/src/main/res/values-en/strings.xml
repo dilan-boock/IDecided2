@@ -166,4 +166,5 @@ Chasing a ghostly prize with all your might" - Noize MC</string>
     <string name="textIn2">1 is not important at all, 5 is very important</string>
     <string name="textIn3">Importance selected:</string>
     <string name="result">The result!</string>
+    <string name="streak_format">%d days in a row</string>
 </resources>

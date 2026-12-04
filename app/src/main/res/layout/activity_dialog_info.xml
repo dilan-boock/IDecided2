@@ -1,61 +1,169 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/transparent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    app:layout_constraintBottom_toBottomOf="parent"
-    android:padding="10dp"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toTopOf="parent">
+    android:layout_height="match_parent">
 
-    <LinearLayout
+    <zenn.dilan.idecided.widget.SwipeDownSheet
+        android:id="@+id/sheetContent"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/button"
-        android:padding="20dp"
-        android:gravity="center"
-        android:orientation="vertical">
-        <TextView
-            android:id="@+id/textTitle"
-            android:layout_marginBottom="30dp"
-            android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/plain_bg"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="22dp">
+
+        <View
+            android:layout_width="44dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/rule_gold" />
+
+        <LinearLayout
+            android:id="@+id/cardRow"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/black"
-            android:textSize="40sp"
-            android:background="@color/transparent"
-            android:text="ИНФОРМАЦИЯ"/>
+            android:layout_marginTop="14dp"
+            android:background="@drawable/gold_block_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="13dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/image_Dialog"
+                android:layout_width="66dp"
+                android:layout_height="92dp"
+                android:contentDescription="@string/but5"
+                android:scaleType="centerCrop"
+                tools:src="@drawable/chariot" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="13dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/rosarium"
+                    android:letterSpacing="0.02"
+                    android:textColor="@color/ink"
+                    android:textSize="22sp"
+                    tools:text="Колесница" />
+
+                <TextView
+                    android:id="@+id/textKicker"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:letterSpacing="0.2"
+                    android:textAllCaps="true"
+                    android:textColor="#7D6A35"
+                    android:textSize="10sp"
+                    tools:text="Дневник сомнений · карта дня" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textTitlePlain"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:fontFamily="@font/rosarium"
+            android:letterSpacing="0.02"
+            android:textColor="@color/ink"
+            android:textSize="26sp"
+            android:visibility="gone"
+            tools:text="Колесница" />
+
         <ScrollView
-            android:layout_width="wrap_content"
-            android:layout_height="300dp"
-            android:background="@color/transparent"
-            android:gravity="center">
+            android:id="@+id/messageScroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+
             <TextView
                 android:id="@+id/textMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingMultiplier="1.55"
+                android:textColor="@color/ink_dim"
+                android:textSize="17sp"
+                tools:text="Текст результата" />
+        </ScrollView>
+
+        <LinearLayout
+            android:id="@+id/saveBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/dashed_box"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/black"
-                android:textSize="30sp"
-                android:background="@color/transparent"
-                android:text="ИНФОРМАЦИЯ"/>
-        </ScrollView>
+                android:letterSpacing="0.16"
+                android:text="@string/save_to_diary"
+                android:textAllCaps="true"
+                android:textColor="@color/gold"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/saveHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="@string/save_hint"
+                android:textColor="@color/muted"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/saveButton"
+                style="@style/Style.SheetButtonPrimary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/save" />
+
+        </LinearLayout>
+    </zenn.dilan.idecided.widget.SwipeDownSheet>
+
+    <FrameLayout
+        android:id="@+id/overlayHolder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#E6000000"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
         <ImageView
-            android:id="@+id/image_Dialog"
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:layout_margin="30dp"
-            android:src="@drawable/image_info"
-            android:background="@color/transparent"/>
-        <Button
-            android:id="@+id/positiv_but"
+            android:id="@+id/imageOverlay"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@drawable/button_color"
-            android:text="ИНФОРМАЦИЯ">
-
-        </Button>
-    </LinearLayout>
-
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+            android:layout_gravity="center"
+            android:adjustViewBounds="true"
+            android:maxHeight="560dp"
+            android:maxWidth="330dp"
+            android:scaleType="fitCenter"
+            tools:src="@drawable/chariot" />
+    </FrameLayout>
+</FrameLayout>

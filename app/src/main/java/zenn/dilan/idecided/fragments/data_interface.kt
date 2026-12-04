@@ -1,3 +1,5 @@
+package zenn.dilan.idecided.fragments
+
 interface DataReceiver {
-    fun onDataReceived(inputText: String, ratingValue: Float)
+    fun onDataReceived(title: String, ratingValue: Float)
 }

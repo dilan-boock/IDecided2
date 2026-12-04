@@ -4,9 +4,20 @@
     <color name="white10">#90FFFFFF</color>
     <color name="fon">#676161</color>
     <color name="header">#404040</color>
-    <color name="gold">#D4AF37</color>
+    <color name="gold">#C9A227</color>
     <color name="white">#FFFFFFFF</color>
     <color name="transparent">#00000000</color>
     <color name="brown">#8B0000</color>
-</resources>
 
+    <color name="void_bg">#0B0A09</color>
+    <color name="panel">#16130F</color>
+    <color name="panel2">#1F1A14</color>
+    <color name="line">#2E271D</color>
+    <color name="ink">#F0EAD9</color>
+    <color name="ink_dim">#C9C0AD</color>
+    <color name="muted">#8E8677</color>
+    <color name="dim">#6C6355</color>
+    <color name="gold_soft">#E4C36A</color>
+    <color name="wine">#8E2A3A</color>
+    <color name="wine_dim">#6E2230</color>
+</resources>
