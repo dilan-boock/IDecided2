@@ -34,6 +34,7 @@ class MainActivity : AppCompatActivity() {
     private companion object {
         const val TAB_HOME = 0
         const val TAB_HISTORY = 1
+        const val TAB_SETTINGS = 2
     }
 
     private val dateFormat: SimpleDateFormat by lazy {
@@ -160,6 +161,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private var historyPanel: HistoryPanel? = null
+    private var lastDayCard = 1
     private var tab = TAB_HOME
 
     private fun buildDock() {
@@ -167,12 +169,7 @@ class MainActivity : AppCompatActivity() {
         dock.onSelect = { index ->
             when (index) {
                 1 -> showTab(TAB_HISTORY)
-                2 -> {
-                    val f = DialogFragmentInfo()
-                    f.arguments = Bundle().apply { putInt("buttonId", 0) }
-                    f.show(supportFragmentManager, "about")
-                    dock.select(tab, animate = false)
-                }
+                2 -> showTab(TAB_SETTINGS)
                 else -> showTab(TAB_HOME)
             }
         }
@@ -183,13 +180,17 @@ class MainActivity : AppCompatActivity() {
         tab = index
         val home = findViewById<View>(R.id.scroll)
         val history = findViewById<View>(R.id.historyPanel)
-        if (home == null || history == null) return
+        val settings = findViewById<View>(R.id.settingsPanel)
+        if (home == null || history == null || settings == null) return
         home.visibility = if (index == TAB_HOME) View.VISIBLE else View.GONE
         history.visibility = if (index == TAB_HISTORY) View.VISIBLE else View.GONE
+        settings.visibility = if (index == TAB_SETTINGS) View.VISIBLE else View.GONE
         if (index == TAB_HISTORY) {
             if (historyPanel == null) {
                 historyPanel = HistoryPanel(this, history) { id -> openEntry(id) }.also { it.attach() }
             } else historyPanel?.render()
+        } else if (index == TAB_SETTINGS) {
+            renderSettings()
         } else {
             renderRecent()
         }
@@ -202,6 +203,28 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+
+    private fun renderSettings() {
+        val d = resources.displayMetrics.density
+        val sound = findViewById<TextView>(R.id.setSound)
+        val ru = findViewById<TextView>(R.id.setRu)
+        val en = findViewById<TextView>(R.id.setEn)
+        val muted = Sound.isMuted(this)
+        sound.text = getString(if (muted) R.string.sound_off_label else R.string.sound_on_label)
+        sound.isSelected = !muted
+        sound.setTextColor(ContextCompat.getColor(this, if (muted) R.color.muted else R.color.gold_soft))
+        sound.setOnClickListener {
+            Sound.setMuted(this, !Sound.isMuted(this))
+            renderSettings()
+        }
+        val lang = Prefs.language(this)
+        ru.isSelected = lang != "en"
+        en.isSelected = lang == "en"
+        ru.setTextColor(ContextCompat.getColor(this, if (ru.isSelected) R.color.gold_soft else R.color.muted))
+        en.setTextColor(ContextCompat.getColor(this, if (en.isSelected) R.color.gold_soft else R.color.muted))
+        ru.setOnClickListener { if (Prefs.language(this) != "ru") toggleLanguage() }
+        en.setOnClickListener { if (Prefs.language(this) != "en") toggleLanguage() }
+    }
 
     private fun openEntry(id: Long) {
         startActivity(Intent(this, DecisionActivity::class.java).putExtra("entryId", id))
@@ -246,7 +269,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun pullDayCard() {
-        val card = Tarot.byIndex(Daily.card(this))
+        val index = Daily.card(this)
+        lastDayCard = index
+        val card = Tarot.byIndex(index)
         if (Sound.isMuted(this)) Unit else Sound.play(this, R.raw.sound_taro)
         findViewById<ImageView>(R.id.dayCardImage).setAlpha(0f)
         findViewById<ImageView>(R.id.dayCardImage).setImageResource(card.imageRes)
@@ -362,19 +387,24 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        val badge = TextView(this).apply {
-            text = ToolMeta.list.firstOrNull { it.key == e.tool }?.glyph ?: "\u25C7"
-            gravity = Gravity.CENTER
-            typeface = androidx.core.content.res.ResourcesCompat.getFont(this@MainActivity, R.font.rosarium)
-            textSize = 16f
-            background = ContextCompat.getDrawable(this@MainActivity, R.drawable.badge_bg)
-            setTextColor(
-                ContextCompat.getColor(
-                    this@MainActivity,
-                    if (Tools.kindOf(e.tool) == Tools.KIND_CHANCE) R.color.wine else R.color.gold
-                )
-            )
+        val kind = Tools.kindOf(e.tool)
+        val iconRes = when (kind) {
+            Tools.KIND_THINK -> R.drawable.ic_kind_think
+            Tools.KIND_CHANCE -> R.drawable.ic_kind_dice
+            else -> R.drawable.ic_kind_fate
         }
+        val badge = FrameLayout(this).apply {
+            background = ContextCompat.getDrawable(this@MainActivity, R.drawable.badge_bg)
+        }
+        badge.addView(ImageView(this).apply {
+            setImageResource(iconRes)
+            setColorFilter(
+                ContextCompat.getColor(this@MainActivity, if (kind == Tools.KIND_CHANCE) R.color.wine else R.color.gold),
+                android.graphics.PorterDuff.Mode.SRC_IN
+            )
+            val pad = (5 * d).toInt()
+            setPadding(pad, pad, pad, pad)
+        })
         row.addView(badge, LinearLayout.LayoutParams((30 * d).toInt(), (30 * d).toInt()))
 
         val texts = LinearLayout(this).apply {
@@ -426,8 +456,10 @@ class MainActivity : AppCompatActivity() {
             putInt("imageRes", imageRes)
         }
         f.setOnSaved {
+            if (tool == Tools.TOOL_DAY_CARD) Daily.saveCard(this, lastDayCard)
             renderDayCard()
             renderRecent()
+            if (tab == TAB_HISTORY) showTab(TAB_HISTORY, animate = false)
         }
         f.show(supportFragmentManager, "result")
     }
