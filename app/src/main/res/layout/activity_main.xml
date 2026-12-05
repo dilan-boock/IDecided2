@@ -90,19 +90,22 @@
                         android:layout_height="1dp"
                         android:layout_weight="1" />
 
-                    <TextView
-                        android:id="@+id/language"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                    <FrameLayout
+                        android:id="@+id/trophy"
+                        android:layout_width="42dp"
+                        android:layout_height="42dp"
                         android:background="@drawable/pill_bg"
-                        android:letterSpacing="0.1"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
-                        android:paddingTop="5dp"
-                        android:paddingBottom="5dp"
-                        android:text="@string/butRu"
-                        android:textColor="@color/muted"
-                        android:textSize="13sp" />
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:contentDescription="@string/nav_achievements">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_trophy"
+                            app:tint="@color/gold_soft" />
+                    </FrameLayout>
                 </LinearLayout>
 
                 <TextView
@@ -354,6 +357,18 @@
         app:layout_constraintBottom_toTopOf="@id/dockFrame">
 
         <include layout="@layout/panel_history" />
+    </FrameLayout>
+    <FrameLayout
+        android:id="@+id/achievementsPanel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/dockFrame">
+
+        <include layout="@layout/panel_achievements" />
     </FrameLayout>
     <include
         android:id="@+id/settingsPanel"

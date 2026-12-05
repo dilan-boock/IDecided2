@@ -55,6 +55,11 @@ class Dnd : AppCompatActivity() {
         f.show(supportFragmentManager, "dice")
     }
 
+    override fun onResume() {
+        super.onResume()
+        AwardBanner.check(this)
+    }
+
     override fun attachBaseContext(newBase: Context) {
 
         super.attachBaseContext(LocaleHelper.wrap(newBase))

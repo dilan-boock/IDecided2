@@ -119,6 +119,7 @@ class DialogFragmentInfo : DialogFragment() {
             } else {
                 button.setOnClickListener { saveResult(ctx) }
             }
+            tool?.let { zenn.dilan.idecided.model.Achievements.trackShown(ctx, it) }
             dialog.setCanceledOnTouchOutside(true)
             dialog.setCancelable(true)
         }
@@ -138,7 +139,7 @@ class DialogFragmentInfo : DialogFragment() {
 
     private fun saveResult(ctx: android.content.Context) {
         val tool = arguments?.getString("tool") ?: return
-        Db.get(ctx).insert(
+        val id = Db.get(ctx).insert(
             Entry(
                 id = 0,
                 tool = tool,
@@ -151,6 +152,13 @@ class DialogFragmentInfo : DialogFragment() {
                 reversed = arguments?.getBoolean("reversed", false) ?: false
             )
         )
+        zenn.dilan.idecided.model.Achievements.trackSaved(ctx, tool)
+        val host = if (ctx is android.app.Activity) ctx else activity
+        val decor = dialog?.window?.decorView as? android.view.ViewGroup
+        if (host is android.app.Activity) {
+            zenn.dilan.idecided.AwardBanner.check(host, decor)
+        }
+        zenn.dilan.idecided.Prefs.counterSet(ctx, "last_entry", id.toInt())
         savedListener?.invoke()
         dismiss()
     }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="recentBlock" type="id" />
+    <item name="info_quadrat" type="id" />
+    <item name="info_list" type="id" />
+    <item name="info_money" type="id" />
+    <item name="info_fortuna" type="id" />
+    <item name="info_taro" type="id" />
+    <item name="info_dnd" type="id" />
+</resources>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Решала — монета и колесо</title>
+<style>
+  :root{
+    --void:#0B0A09; --panel:#16130F; --panel2:#1F1A14; --line:#2E271D;
+    --ink:#F0EAD9; --ink-dim:#C9C0AD; --muted:#8E8677; --dim:#6C6355;
+    --gold:#C9A227; --gold-soft:#E4C36A; --wine:#8E2A3A;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--void); color:var(--ink);
+    font-family:"Georgia","Times New Roman",serif;
+    padding:36px 24px 72px;
+  }
+  h1{font-size:26px;letter-spacing:.02em;font-weight:400;margin:0 0 6px}
+  h2{font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:400;margin:0 0 4px}
+  .kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:26px}
+  .hint{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.6;max-width:640px}
+  .row{display:flex;flex-wrap:wrap;gap:34px;align-items:flex-start;margin-bottom:54px}
+  .item{display:flex;flex-direction:column;gap:10px;align-items:center}
+  .cap{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);text-align:center}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:20px;
+    padding:26px;display:flex;gap:30px;flex-wrap:wrap;justify-content:center;
+  }
+  svg{display:block}
+</style>
+</head>
+<body>
+
+<h2>Решала · рисованные состояния</h2>
+<h1>Монета, колесо фортуны и рычажок</h1>
+<p class="kicker">Палитра приложения: тёмная база #0B0A09, золото #C9A227, вино #8E2A3A</p>
+
+<!-- ==================== МОНЕТА ==================== -->
+<h2>Монета · аверс и реверс</h2>
+<p class="hint">
+  Бронзовый диск с рантом в две линии, чеканный трикселион по центру.
+  На аверсе символ выпуклый с тёплым бликом, на реверсе — вдавленный, повёрнутый на 60°,
+  поэтому стороны различаются формой, а не подписью.
+</p>
+
+<div class="card">
+  <div class="item">
+    <svg width="300" height="300" viewBox="0 0 300 300">
+      <defs>
+        <radialGradient id="coinFace" cx="35%" cy="28%" r="80%">
+          <stop offset="0%" stop-color="#8A6A3A"/>
+          <stop offset="45%" stop-color="#6E5228"/>
+          <stop offset="100%" stop-color="#3C2C14"/>
+        </radialGradient>
+        <radialGradient id="coinRim" cx="45%" cy="35%" r="75%">
+          <stop offset="0%" stop-color="#F2DA8E"/>
+          <stop offset="55%" stop-color="#C9A227"/>
+          <stop offset="100%" stop-color="#7C5F14"/>
+        </radialGradient>
+        <radialGradient id="coinSheen" cx="32%" cy="24%" r="52%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".26"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="coinShadow" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".65"/>
+        </filter>
+        <filter id="emboss">
+          <feDropShadow dx="1.4" dy="1.8" stdDeviation="1.1" flood-color="#2A1D08" flood-opacity=".95"/>
+        </filter>
+      </defs>
+
+      <g filter="url(#coinShadow)">
+        <circle cx="150" cy="150" r="128" fill="url(#coinRim)"/>
+        <circle cx="150" cy="150" r="118" fill="url(#coinFace)"/>
+        <circle cx="150" cy="150" r="118" fill="none" stroke="#2A1D08" stroke-opacity=".8" stroke-width="2"/>
+        <circle cx="150" cy="150" r="104" fill="none" stroke="#C9A227" stroke-opacity=".45" stroke-width="1"/>
+        <!-- насечка по краю -->
+        <circle cx="150" cy="150" r="126" fill="none" stroke="#2A1D08" stroke-opacity=".45"
+                stroke-width="10" stroke-dasharray="1.6 4.4"/>
+        <circle cx="150" cy="150" r="128" fill="url(#coinSheen)"/>
+      </g>
+
+      <!-- трикселион -->
+      <g transform="translate(150 150)" filter="url(#emboss)"
+         fill="none" stroke="#E4C36A" stroke-width="6.5"
+         stroke-linecap="round" stroke-linejoin="round">
+        <g>
+          <path d="M0 -8 C 18 -34, 52 -46, 56 -16 C 58 4, 40 14, 26 6"/>
+          <!-- повторяем поворотом -->
+        </g>
+        <g transform="rotate(120)">
+          <path d="M0 -8 C 18 -34, 52 -46, 56 -16 C 58 4, 40 14, 26 6"/>
+        </g>
+        <g transform="rotate(240)">
+          <path d="M0 -8 C 18 -34, 52 -46, 56 -16 C 58 4, 40 14, 26 6"/>
+        </g>
+      </g>
+    </svg>
+    <div class="cap">Аверс · трикселион выпуклый</div>
+  </div>
+
+  <div class="item">
+    <svg width="300" height="300" viewBox="0 0 300 300">
+      <defs>
+        <radialGradient id="coinFace2" cx="62%" cy="32%" r="80%">
+          <stop offset="0%" stop-color="#5E4A22"/>
+          <stop offset="50%" stop-color="#4A3718"/>
+          <stop offset="100%" stop-color="#2B1F0C"/>
+        </radialGradient>
+        <filter id="coinShadow2" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".65"/>
+        </filter>
+        <filter id="engrave">
+          <feDropShadow dx="-1.2" dy="-1.4" stdDeviation="1" flood-color="#C9A227" flood-opacity=".55"/>
+        </filter>
+      </defs>
+
+      <g filter="url(#coinShadow2)">
+        <circle cx="150" cy="150" r="128" fill="url(#coinRim)"/>
+        <circle cx="150" cy="150" r="118" fill="url(#coinFace2)"/>
+        <circle cx="150" cy="150" r="118" fill="none" stroke="#2A1D08" stroke-opacity=".85" stroke-width="2"/>
+        <circle cx="150" cy="150" r="104" fill="none" stroke="#C9A227" stroke-opacity=".28" stroke-width="1"/>
+        <circle cx="150" cy="150" r="126" fill="none" stroke="#2A1D08" stroke-opacity=".45"
+                stroke-width="10" stroke-dasharray="1.6 4.4"/>
+      </g>
+
+      <g transform="translate(150 150) rotate(60)" filter="url(#engrave)"
+         fill="none" stroke="#9C7C2A" stroke-width="5" opacity=".85"
+         stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 -8 C 18 -34, 52 -46, 56 -16 C 58 4, 40 14, 26 6"/>
+        <g transform="rotate(120)"><path d="M0 -8 C 18 -34, 52 -46, 56 -16 C 58 4, 40 14, 26 6"/></g>
+        <g transform="rotate(240)"><path d="M0 -8 C 18 -34, 52 -46, 56 -16 C 58 4, 40 14, 26 6"/></g>
+      </g>
+    </svg>
+    <div class="cap">Реверс · гравировка вглубь, поворот 60°</div>
+  </div>
+</div>
+
+<!-- ==================== КОЛЕСО ==================== -->
+<h2>Колесо фортуны · восемь рун</h2>
+<p class="hint">
+  Тёмный диск с радиальными спицами, руны вырезаны по кругу и подсвечены золотом,
+  ступица — металл как на главном экране. Указатель сверху закреплён на оси
+  и не вращается вместе с колесом.
+</p>
+
+<div class="row">
+<svg width="560" height="600" viewBox="0 0 560 600">
+  <defs>
+    <radialGradient id="wheelBody" cx="38%" cy="26%" r="85%">
+      <stop offset="0%" stop-color="#3A2C18"/>
+      <stop offset="55%" stop-color="#261D10"/>
+      <stop offset="100%" stop-color="#150F08"/>
+    </radialGradient>
+    <radialGradient id="wheelSheen" cx="34%" cy="22%" r="60%">
+      <stop offset="0%" stop-color="#F0EAD9" stop-opacity=".16"/>
+      <stop offset="100%" stop-color="#F0EAD9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hub" cx="36%" cy="28%" r="80%">
+      <stop offset="0%" stop-color="#F2DA8E"/>
+      <stop offset="55%" stop-color="#C9A227"/>
+      <stop offset="100%" stop-color="#7C5F14"/>
+    </radialGradient>
+    <filter id="wheelShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity=".7"/>
+    </filter>
+    <filter id="leverShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity=".8"/>
+    </filter>
+    <filter id="runeGlow">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.2" flood-color="#2A1D08" flood-opacity=".9"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#wheelShadow)">
+    <!-- обод -->
+    <circle cx="280" cy="316" r="250" fill="#1B1409"/>
+    <circle cx="280" cy="316" r="250" fill="none" stroke="#C9A227" stroke-width="7" stroke-opacity=".85"/>
+    <circle cx="280" cy="316" r="240" fill="none" stroke="#2E271D" stroke-width="3"/>
+    <circle cx="280" cy="316" r="232" fill="url(#wheelBody)"/>
+
+    <!-- волокна древесины -->
+    <g stroke="#3A2C18" stroke-opacity=".55" fill="none" stroke-width="1.2">
+      <circle cx="280" cy="316" r="60"/><circle cx="280" cy="316" r="84"/>
+      <circle cx="280" cy="316" r="108"/><circle cx="280" cy="316" r="132"/>
+      <circle cx="280" cy="316" r="156"/><circle cx="280" cy="316" r="180"/>
+      <circle cx="280" cy="316" r="204"/>
+    </g>
+
+    <!-- восемь спиц -->
+    <g stroke="#4A3718" stroke-width="3" stroke-linecap="round">
+      <line x1="280" y1="316" x2="280" y2="96"/>
+      <line x1="280" y1="316" x2="436" y2="161"/>
+      <line x1="280" y1="316" x2="492" y2="316"/>
+      <line x1="280" y1="316" x2="436" y2="471"/>
+      <line x1="280" y1="316" x2="280" y2="536"/>
+      <line x1="280" y1="316" x2="124" y2="471"/>
+      <line x1="280" y1="316" x2="68" y2="316"/>
+      <line x1="280" y1="316" x2="124" y2="161"/>
+    </g>
+
+    <!-- руны по кругу -->
+    <g fill="none" stroke="#E4C36A" stroke-width="5.5"
+       stroke-linecap="round" stroke-linejoin="round" filter="url(#runeGlow)">
+      <!-- Феху: сверху -->
+      <g transform="translate(280 132)">
+        <path d="M0 -20 V 20"/>
+        <path d="M0 -12 L 16 -24"/>
+        <path d="M0 2 L 16 -10"/>
+      </g>
+      <!-- Уруз: 45° -->
+      <g transform="translate(395 197) rotate(45)">
+        <path d="M-14 20 V -20 L 14 -2 V 20"/>
+      </g>
+      <!-- Турисаз -->
+      <g transform="translate(452 316) rotate(90)">
+        <path d="M-10 -20 L 10 0 L -10 8 V 20"/>
+      </g>
+      <!-- Ансуз: два штриха вниз -->
+      <g transform="translate(395 435) rotate(135)">
+        <path d="M-12 -20 V 20"/>
+        <path d="M-12 4 L 12 -16"/>
+        <path d="M-12 -16 L 10 -20"/>
+      </g>
+      <!-- Райдо: внизу -->
+      <g transform="translate(280 500) rotate(180)">
+        <path d="M-14 20 V -20 L 12 -4 V 20"/>
+        <path d="M-14 -6 L 12 -22"/>
+      </g>
+      <!-- Кеназ -->
+      <g transform="translate(165 435) rotate(225)">
+        <path d="M8 -20 L -8 0 L 8 20"/>
+      </g>
+      <!-- Альгиз -->
+      <g transform="translate(108 316) rotate(270)">
+        <path d="M0 20 V -20"/>
+        <path d="M-14 -4 L 0 -20 L 14 -4"/>
+      </g>
+      <!-- Соулу -->
+      <g transform="translate(165 197) rotate(315)">
+        <path d="M-10 -22 L 10 0 L -10 22"/>
+      </g>
+    </g>
+
+    <!-- ступица -->
+    <circle cx="280" cy="316" r="52" fill="url(#hub)"/>
+    <circle cx="280" cy="316" r="52" fill="none" stroke="#2A1D08" stroke-width="3"/>
+    <circle cx="280" cy="316" r="40" fill="none" stroke="#2A1D08" stroke-opacity=".6" stroke-width="1.5"/>
+    <circle cx="280" cy="316" r="232" fill="url(#wheelSheen)"/>
+  </g>
+
+  <!-- ось и рычажок -->
+  <g filter="url(#leverShadow)">
+    <rect x="268" y="34" width="24" height="38" rx="7"
+          fill="url(#hub)" stroke="#2A1D08" stroke-width="2"/>
+    <path d="M280 74 L 296 122 L 280 112 L 264 122 Z"
+          fill="url(#hub)" stroke="#2A1D08" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="280" cy="60" r="4" fill="#2A1D08" opacity=".8"/>
+  </g>
+</svg>
+
+<div class="item" style="padding-top:20px">
+  <svg width="150" height="180" viewBox="0 0 150 180">
+    <defs>
+      <linearGradient id="leverMetal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F2DA8E"/>
+        <stop offset="48%" stop-color="#C9A227"/>
+        <stop offset="100%" stop-color="#6E5212"/>
+      </linearGradient>
+      <filter id="leverShadow2" x="-60%" y="-60%" width="220%" height="220%">
+        <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".8"/>
+      </filter>
+    </defs>
+    <g filter="url(#leverShadow2)">
+      <rect x="60" y="8" width="30" height="46" rx="9"
+            fill="url(#leverMetal)" stroke="#2A1D08" stroke-width="2.5"/>
+      <circle cx="75" cy="31" r="5" fill="#2A1D08" opacity=".75"/>
+      <path d="M75 56 L 108 132 L 75 116 L 42 132 Z"
+            fill="url(#leverMetal)" stroke="#2A1D08" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M75 70 L 96 120 L 75 110 Z" fill="#F0EAD9" opacity=".18"/>
+    </g>
+  </svg>
+  <div class="cap">Рычажок отдельно</div>
+</div>
+</div>
+
+<!-- ==================== РУНЫ И ТЕКСТЫ ==================== -->
+<h2>Восемь рун · будущие предсказания</h2>
+<p class="hint">Каждая руна получает свой текст вместо общих «удачных/неудачных» секторов.</p>
+
+<div class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px">
+  <div>
+    <svg width="70" height="80" viewBox="0 0 70 80"><g fill="none" stroke="#E4C36A" stroke-width="5" stroke-linecap="round"><path d="M35 12 V 68"/><path d="M35 26 L 56 12"/><path d="M35 44 L 56 30"/></g></svg>
+    <div class="cap">Феху · ресурс</div>
+  </div>
+  <div>
+    <svg width="70" height="80" viewBox="0 0 70 80"><g fill="none" stroke="#E4C36A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 68 V 14 L 50 32 V 68"/></g></svg>
+    <div class="cap">Уруз · сила</div>
+  </div>
+  <div>
+    <svg width="70" height="80" viewBox="0 0 70 80"><g fill="none" stroke="#E4C36A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12 L 46 38 L 22 50 V 68"/></g></svg>
+    <div class="cap">Турисаз · преграда</div>
+  </div>
+  <div>
+    <svg width="70" height="80" viewBox="0 0 70 80"><g fill="none" stroke="#E4C36A" stroke-width="5" stroke-linecap="round"><path d="M24 12 V 68"/><path d="M24 44 L 50 18"/><path d="M24 30 L 48 12"/></g></svg>
+    <div class="cap">Ансуз · знак</div>
+  </div>
+  <div>
+    <svg width="70" height="80" viewBox="0 0 70 80"><g fill="none" stroke="#E4C36A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 68 V 12 L 48 30 V 68"/><path d="M20 40 L 48 22"/></g></svg>
+    <div class="cap">Райдо · путь</div>
+  </div>
+  <div>
+    <svg width="70" height="80" viewBox="0 0 70 80"><g fill="none" stroke="#E4C36A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M46 12 L 24 38 L 46 66"/></g></svg>
+    <div class="cap">Кеназ · ясность</div>
+  </div>
+  <div>
+    <svg width="70" height="80" viewBox="0 0 70 80"><g fill="none" stroke="#E4C36A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M35 68 V 12"/><path d="M18 34 L 35 12 L 52 34"/></g></svg>
+    <div class="cap">Альгиз · защита</div>
+  </div>
+  <div>
+    <svg width="70" height="80" viewBox="0 0 70 80"><g fill="none" stroke="#E4C36A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 L 48 38 L 22 70"/></g></svg>
+    <div class="cap">Соулу · итог</div>
+  </div>
+</div>
+
+</body>
+</html>

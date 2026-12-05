@@ -19,6 +19,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import zenn.dilan.idecided.fragments.DialogFragmentInfo
 import zenn.dilan.idecided.widget.DockView
+import zenn.dilan.idecided.model.Achievements
+import zenn.dilan.idecided.model.Award
+import zenn.dilan.idecided.model.AwardState
 import zenn.dilan.idecided.model.Daily
 import zenn.dilan.idecided.model.Db
 import zenn.dilan.idecided.model.Entry
@@ -34,7 +37,8 @@ class MainActivity : AppCompatActivity() {
     private companion object {
         const val TAB_HOME = 0
         const val TAB_HISTORY = 1
-        const val TAB_SETTINGS = 2
+        const val TAB_ACHIEVEMENTS = 2
+        const val TAB_SETTINGS = 3
     }
 
     private val dateFormat: SimpleDateFormat by lazy {
@@ -61,18 +65,25 @@ class MainActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.sub).text =
             SimpleDateFormat("EEEE, d MMMM", Locale("ru")).format(Date()) + " · " + getString(R.string.today_sub)
 
-        findViewById<TextView>(R.id.language).setOnClickListener { toggleLanguage() }
+        Prefs.setFlag(this, "first_launch", true)
+        findViewById<View>(R.id.trophy)?.setOnClickListener { showTab(TAB_ACHIEVEMENTS) }
 
         buildToolsGrid()
         buildDock()
         renderDayCard()
         renderLuck()
         renderRecent()
+        Prefs.touchVisit(this)
+        Notifier.ensurePermission(this)
+        if (Prefs.notifEnabled(this)) Notifier.scheduleNext(this)
+        handleNotifIntent(intent)
         if (tab == TAB_HISTORY) showTab(TAB_HISTORY, animate = false)
     }
 
     override fun onResume() {
         super.onResume()
+        Achievements.trackMenu(this)
+        checkAwards()
         renderRecent()
         renderDayCard()
         renderLuck()
@@ -168,8 +179,9 @@ class MainActivity : AppCompatActivity() {
         val dock = findViewById<DockView>(R.id.dock) ?: return
         dock.onSelect = { index ->
             when (index) {
-                1 -> showTab(TAB_HISTORY)
-                2 -> showTab(TAB_SETTINGS)
+                TAB_HISTORY -> showTab(TAB_HISTORY)
+                TAB_ACHIEVEMENTS -> showTab(TAB_ACHIEVEMENTS)
+                TAB_SETTINGS -> showTab(TAB_SETTINGS)
                 else -> showTab(TAB_HOME)
             }
         }
@@ -180,15 +192,19 @@ class MainActivity : AppCompatActivity() {
         tab = index
         val home = findViewById<View>(R.id.scroll)
         val history = findViewById<View>(R.id.historyPanel)
+        val awards = findViewById<View>(R.id.achievementsPanel)
         val settings = findViewById<View>(R.id.settingsPanel)
-        if (home == null || history == null || settings == null) return
+        if (home == null || history == null || awards == null || settings == null) return
         home.visibility = if (index == TAB_HOME) View.VISIBLE else View.GONE
         history.visibility = if (index == TAB_HISTORY) View.VISIBLE else View.GONE
+        awards.visibility = if (index == TAB_ACHIEVEMENTS) View.VISIBLE else View.GONE
         settings.visibility = if (index == TAB_SETTINGS) View.VISIBLE else View.GONE
         if (index == TAB_HISTORY) {
             if (historyPanel == null) {
                 historyPanel = HistoryPanel(this, history) { id -> openEntry(id) }.also { it.attach() }
             } else historyPanel?.render()
+        } else if (index == TAB_ACHIEVEMENTS) {
+            renderAchievements()
         } else if (index == TAB_SETTINGS) {
             renderSettings()
         } else {
@@ -196,14 +212,92 @@ class MainActivity : AppCompatActivity() {
         }
         findViewById<DockView>(R.id.dock)?.select(index, animate = animate)
         if (animate) {
-            (if (index == TAB_HOME) home else history).let { v ->
-                v.alpha = 0f
-                v.animate().alpha(1f).setDuration(180).start()
+            val target = when (index) {
+                TAB_HOME -> home
+                TAB_HISTORY -> history
+                TAB_ACHIEVEMENTS -> awards
+                else -> settings
             }
+            target.alpha = 0f
+            target.animate().alpha(1f).setDuration(180).start()
         }
     }
 
 
+    private fun renderAchievements() {
+        val d = resources.displayMetrics.density
+        val streak = Daily.streak(this)
+        val total = Db.get(this).all().size
+        findViewById<TextView>(R.id.streakValue).text = streak.toString()
+        findViewById<TextView>(R.id.totalValue).text = total.toString()
+        findViewById<TextView>(R.id.streakHint).text =
+            if (streak > 0) streak.toString() + " " + getString(R.string.awards_streak_days)
+            else getString(R.string.awards_start)
+        val list = findViewById<LinearLayout>(R.id.awardsList)
+        list.removeAllViews()
+        val statesList = Achievements.sorted(this)
+        val doneCount = statesList.count { it.done }
+        findViewById<TextView>(R.id.awardsDone).text = "$doneCount / ${statesList.size}"
+        statesList.forEach { state ->
+            list.addView(awardRow(state))
+        }
+    }
+
+    private fun awardRow(state: AwardState): View {
+        val d = resources.displayMetrics.density
+        fun dp(v: Int) = (v * d).toInt()
+        val gold = ContextCompat.getColor(this, R.color.gold_soft)
+        val dim = ContextCompat.getColor(this, R.color.ink_dim)
+        val muted = ContextCompat.getColor(this, R.color.dim)
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(14), dp(16), dp(16))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = dp(10) }
+            background = ContextCompat.getDrawable(
+                this@MainActivity,
+                if (state.done) R.drawable.gold_block_bg else R.drawable.dock_bg
+            )
+        }
+        val head = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = android.view.Gravity.CENTER_VERTICAL
+        }
+        val mark = ImageView(this).apply {
+            val id = resources.getIdentifier("award_" + state.award.id, "drawable", packageName)
+            if (id != 0) setImageResource(id)
+            alpha = if (state.done) 1f else 0.35f
+            setPadding(0, 0, dp(12), 0)
+        }
+        val hidden = state.award.secret && !state.done
+        val title = TextView(this).apply {
+            text = if (hidden) getString(R.string.award_secret_title) else state.award.title
+            textSize = 17f
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            setTextColor(if (state.done) gold else ContextCompat.getColor(this@MainActivity, R.color.ink))
+        }
+        head.addView(mark, LinearLayout.LayoutParams(dp(40), dp(40)))
+        head.addView(title, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        card.addView(head)
+        if (!hidden) {
+            card.addView(TextView(this).apply {
+                text = state.award.condition
+                textSize = 14f
+                setTextColor(dim)
+                setPadding(0, dp(8), 0, 0)
+            })
+        }
+        card.addView(TextView(this).apply {
+            text = if (hidden) getString(R.string.award_secret_hint) else state.award.description
+            textSize = 14f
+            setLineSpacing(dp(3).toFloat(), 1f)
+            setTextColor(muted)
+            setPadding(0, dp(8), 0, 0)
+        })
+        return card
+    }
     private fun renderSettings() {
         val d = resources.displayMetrics.density
         val sound = findViewById<TextView>(R.id.setSound)
@@ -268,18 +362,40 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private var dayCardPulling = false
+
     private fun pullDayCard() {
+        if (dayCardPulling) return
         val index = Daily.card(this)
         lastDayCard = index
         val card = Tarot.byIndex(index)
-        if (Sound.isMuted(this)) Unit else Sound.play(this, R.raw.sound_taro)
-        findViewById<ImageView>(R.id.dayCardImage).setAlpha(0f)
-        findViewById<ImageView>(R.id.dayCardImage).setImageResource(card.imageRes)
-        findViewById<ImageView>(R.id.dayCardImage).animate().alpha(1f).setDuration(360).start()
-        findViewById<TextView>(R.id.dayCardTitle).setText(card.titleRes)
-        findViewById<TextView>(R.id.dayCardText).text = getString(card.uprightRes)
-        findViewById<TextView>(R.id.dayCardOpen).text = getString(R.string.open_text)
-        showResult(Tools.TOOL_DAY_CARD, getString(card.titleRes), getString(card.uprightRes), card.imageRes)
+        val image = findViewById<ImageView>(R.id.dayCardImage)
+        val title = findViewById<TextView>(R.id.dayCardTitle)
+        val textView = findViewById<TextView>(R.id.dayCardText)
+        val open = findViewById<TextView>(R.id.dayCardOpen)
+        dayCardPulling = true
+        image.setImageResource(R.drawable.shirt1)
+        image.setAlpha(1f)
+        image.animate().cancel()
+        title.text = getString(R.string.day_card_pulling)
+        textView.text = getString(R.string.day_card_pulling_hint)
+        open.text = ""
+        var done = false
+        fun reveal() {
+            if (done || isFinishing || isDestroyed) return
+            done = true
+            dayCardPulling = false
+            image.setAlpha(0f)
+            image.setImageResource(card.imageRes)
+            image.animate().alpha(1f).setDuration(360).start()
+            title.setText(card.titleRes)
+            textView.text = getString(card.uprightRes)
+            open.text = getString(R.string.open_text)
+            showResult(Tools.TOOL_DAY_CARD, getString(card.titleRes), getString(card.uprightRes), card.imageRes)
+            checkAwards()
+        }
+        image.postDelayed({ reveal() }, 6000L)
+        Sound.playOnce(this, R.raw.sound_day) { reveal() }
     }
     private fun renderLuck() {
         val value = Daily.luck(this)
@@ -308,17 +424,27 @@ class MainActivity : AppCompatActivity() {
     private fun rollLuck(animate: Boolean) {
         val value = Daily.rollLuck(this)
         val text = findViewById<TextView>(R.id.luckText)
-        text.animate().alpha(0f).setDuration(120).withEndAction {
-            text.text = Daily.luckText(this, value)
-            text.animate().alpha(1f).setDuration(220).start()
-        }.start()
-        findViewById<TextView>(R.id.luckButton).text = ""
-        Db.get(this).insert(
-            Entry(
-                id = 0, tool = Tools.TOOL_DAY_LUCK, title = Daily.luckText(this, value),
-                body = "", createdAt = System.currentTimeMillis(), counter = value
-            )
-        )
+        val button = findViewById<TextView>(R.id.luckButton)
+        button.text = ""
+        button.setOnClickListener { }
+        text.animate().cancel()
+        text.alpha = 1f
+        text.text = getString(R.string.dice_rolling)
+        Sound.playOnce(this, R.raw.sound_day) {
+            text.animate().alpha(0f).setDuration(120).withEndAction {
+                text.text = Daily.luckText(this, value)
+                text.animate().alpha(1f).setDuration(220).start()
+                Db.get(this).insert(
+                    Entry(
+                        id = 0, tool = Tools.TOOL_DAY_LUCK, title = Daily.luckText(this, value),
+                        body = "", createdAt = System.currentTimeMillis(), counter = value
+                    )
+                )
+                renderRecent()
+                if (historyPanel != null) historyPanel?.render()
+                checkAwards()
+            }.start()
+        }
     }
 
     private fun renderRecent() {
@@ -435,7 +561,23 @@ class MainActivity : AppCompatActivity() {
         return row
     }
 
+    private fun handleNotifIntent(intent: Intent?) {
+        val tool = intent?.getStringExtra(Notifier.EXTRA_TOOL) ?: return
+        intent.removeExtra(Notifier.EXTRA_TOOL)
+        when (tool) {
+            Tools.TOOL_DAY_CARD, Tools.TOOL_DAY_LUCK -> showTab(TAB_HOME)
+            else -> openTool(tool)
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleNotifIntent(intent)
+    }
+
     private fun openTool(key: String) {
+        Achievements.trackSession(this, key)
         when (key) {
             Tools.TOOL_QUADRAT -> startActivity(Intent(this, Quadrat::class.java))
             Tools.TOOL_LIST -> startActivity(Intent(this, List::class.java))
@@ -460,10 +602,15 @@ class MainActivity : AppCompatActivity() {
             renderDayCard()
             renderRecent()
             if (tab == TAB_HISTORY) showTab(TAB_HISTORY, animate = false)
+            checkAwards()
         }
         f.show(supportFragmentManager, "result")
     }
 
+
+    private fun checkAwards() {
+        AwardBanner.check(this)
+    }
     override fun onDestroy() {
         if (isFinishing) Sound.stopAll()
         super.onDestroy()

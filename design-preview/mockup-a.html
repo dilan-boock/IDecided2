@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вариант A — Карточки</title>
+<style>
+@font-face{font-family:'Rosarium';src:url('assets/rosarium.ttf') format('truetype');font-display:block}
+:root{
+  --bg:#1C1B19; --bg2:#26241F; --card:#2E2B26; --card2:#37332C;
+  --gold:#D4AF37; --gold-soft:#E8C766; --ink:#F4F0E6; --muted:#A8A097;
+  --sans:"Segoe UI","Inter",system-ui,-apple-system,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0E0D0C;font-family:var(--sans);color:var(--ink);
+  display:flex;flex-wrap:wrap;gap:40px;padding:40px;justify-content:center;align-items:flex-start}
+.screen{width:390px;min-height:844px;background:var(--bg);border-radius:34px;overflow:hidden;
+  position:relative;box-shadow:0 24px 60px rgba(0,0,0,.7);display:flex;flex-direction:column}
+.statusbar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;
+  font-size:12px;color:var(--muted);letter-spacing:.5px;flex:none}
+.header{padding:4px 22px 18px;display:flex;align-items:center;justify-content:space-between;flex:none}
+.brand{font-family:'Rosarium',serif;font-size:27px;color:var(--ink);letter-spacing:.5px}
+.brand b{color:var(--gold);font-weight:400}
+.pill{border:1px solid #444038;border-radius:20px;padding:5px 12px;font-size:11px;color:var(--muted);
+  display:flex;gap:8px;align-items:center}
+.pill s{text-decoration:none;color:var(--gold)}
+.content{padding:0 18px 12px;flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:linear-gradient(160deg,var(--card2),var(--card));border-radius:18px;padding:14px 13px 16px;
+  position:relative;border:1px solid #3A3630;min-height:138px;display:flex;flex-direction:column}
+.tile.key{background:linear-gradient(160deg,#3A3327,#2C2820);border-color:#57492C}
+.tile .kind{font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);opacity:.85}
+.tile .kind.plain{color:var(--muted)}
+.tile h3{font-family:'Rosarium',serif;font-weight:400;font-size:19px;line-height:1.12;margin:7px 0 6px;color:var(--ink)}
+.tile p{font-size:11px;line-height:1.45;color:var(--muted);margin-top:auto}
+.tile .ico{position:absolute;right:11px;top:11px;width:26px;height:26px;opacity:.55}
+.tile .info{position:absolute;right:11px;bottom:12px;width:16px;height:16px;border-radius:50%;
+  border:1px solid #575149;color:#8C857B;font-size:10px;display:grid;place-items:center;font-family:var(--sans)}
+.note{font-size:10px;color:#7C756C;letter-spacing:.3px;margin:14px 4px 0}
+.bottom{padding:12px 22px 26px;display:flex;align-items:center;justify-content:space-between;flex:none;
+  border-top:1px solid #2B2823;margin-top:12px}
+.lang{display:flex;gap:8px}
+.lang span{font-size:11px;padding:5px 11px;border-radius:9px;border:1px solid #3D3933;color:var(--muted)}
+.lang span.on{background:var(--gold);color:#1C1B19;border-color:var(--gold);font-weight:600}
+.tag{font-size:10px;color:#6E675E;letter-spacing:.4px}
+
+/* Tarot screen */
+.top{display:flex;align-items:center;justify-content:space-between;padding:2px 22px 14px;flex:none}
+.back{font-size:12px;color:var(--muted);display:flex;gap:7px;align-items:center}
+.back i{width:7px;height:7px;border-left:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);
+  transform:rotate(45deg);display:block}
+.snd{width:32px;height:32px;border-radius:50%;border:1px solid #3D3933;display:grid;place-items:center}
+.snd b{display:block;width:9px;height:11px;background:var(--muted);
+  clip-path:polygon(0 35%,35% 35%,65% 0,65% 100%,35% 65%,0 65%)}
+.hero{flex:none;display:flex;justify-content:center;align-items:center;padding:6px 0 0}
+.cardwrap{width:300px;height:340px;border-radius:22px;position:relative;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 40%,#3B3428 0%,#221F1A 62%,#17150F 100%);
+  border:1px solid #4A4130;box-shadow:0 22px 46px rgba(0,0,0,.55), inset 0 0 60px rgba(212,175,55,.08)}
+.cardwrap img{width:236px;height:auto;filter:drop-shadow(0 12px 26px rgba(0,0,0,.6))}
+.arcanename{text-align:center;margin-top:18px;flex:none}
+.arcanename h2{font-family:'Rosarium',serif;font-weight:400;font-size:25px;color:var(--ink);letter-spacing:.6px}
+.arcanename .sub{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-top:5px}
+.cta{margin-top:auto;padding:0 22px 26px;flex:none}
+.btn{width:100%;height:58px;border-radius:16px;background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+  color:#211F17;font-family:'Rosarium',serif;font-size:21px;letter-spacing:2px;display:grid;place-items:center;
+  box-shadow:0 10px 26px rgba(212,175,55,.22)}
+.hint{text-align:center;font-size:10.5px;color:#6E675E;margin-top:11px;letter-spacing:.3px}
+
+/* Sheet (результат) */
+.overlay{position:absolute;inset:0;background:rgba(8,8,7,.55);display:flex;align-items:flex-end}
+.sheet{background:var(--bg2);width:100%;border-radius:26px 26px 0 0;padding:10px 22px 26px;
+  border-top:1px solid #4A4130;box-shadow:0 -20px 50px rgba(0,0,0,.6)}
+.handle{width:44px;height:4px;border-radius:3px;background:#4E4840;margin:0 auto 16px}
+.sheet .row{display:flex;gap:14px;align-items:flex-start}
+.sheet .thumb{width:74px;height:104px;border-radius:11px;background:#151310;border:1px solid #4A4130;
+  display:grid;place-items:center;flex:none}
+.sheet .thumb img{width:58px}
+.sheet h2{font-family:'Rosarium',serif;font-weight:400;font-size:23px;color:var(--ink)}
+.sheet .tagline{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.sheet .rev{margin-top:8px;font-size:11px;color:var(--muted)}
+.sheet p.body{font-size:13px;line-height:1.62;color:#D8D2C6;margin-top:16px;height:132px;overflow:hidden;
+  mask-image:linear-gradient(#000 78%,transparent)}
+.sheet .actions{display:flex;gap:10px;margin-top:16px}
+.sheet .actions div{flex:1;height:44px;border-radius:13px;display:grid;place-items:center;font-size:12px}
+.sheet .actions .go{background:var(--gold);color:#211F17;font-weight:600}
+.sheet .actions .alt{border:1px solid #4A4130;color:var(--muted)}
+.caption{width:390px;font-size:12px;line-height:1.55;color:#8B847A;text-align:center}
+.caption b{color:#D4AF37;font-weight:600;display:block;margin-bottom:4px;font-size:13px}
+</style>
+</head>
+<body>
+
+<!-- Главный экран -->
+<div>
+<div class="screen">
+  <div class="statusbar"><span>9:41</span><span>▲ 87%</span></div>
+  <div class="header">
+    <div class="brand"><b>Решала</b></div>
+    <div class="pill"><s>RU</s><span>ENG</span></div>
+  </div>
+  <div class="content">
+    <div class="grid">
+      <div class="tile key">
+        <div class="kind">Решить</div>
+        <h3>Квадрат<br>Декарта</h3>
+        <p>Четыре вопроса, которые<br>снимают сомнения</p>
+        <div class="info">i</div>
+      </div>
+      <div class="tile key">
+        <div class="kind">Решить</div>
+        <h3>Лист<br>баланса</h3>
+        <p>Плюсы и минусы —<br>взвешиваем честно</p>
+        <div class="info">i</div>
+      </div>
+      <div class="tile">
+        <div class="kind plain">Случай</div>
+        <h3>Монетка</h3>
+        <p>Орёл или решка</p>
+        <div class="info">i</div>
+      </div>
+      <div class="tile">
+        <div class="kind plain">Случай</div>
+        <h3>Колесо<br>фортуны</h3>
+        <p>Восемь секторов</p>
+        <div class="info">i</div>
+      </div>
+      <div class="tile">
+        <div class="kind plain">Судьба</div>
+        <h3>Таро</h3>
+        <p>22 старших аркана</p>
+        <div class="info">i</div>
+      </div>
+      <div class="tile">
+        <div class="kind plain">Судьба</div>
+        <h3>1d20</h3>
+        <p>Кубик на удачу</p>
+        <div class="info">i</div>
+      </div>
+    </div>
+    <div class="note">Нажмите на карточку, чтобы начать · «i» — как это работает</div>
+  </div>
+  <div class="bottom">
+    <div class="lang"><span class="on">RU</span><span>ENG</span></div>
+    <div class="tag">о нас · boosty</div>
+  </div>
+</div>
+<div class="caption"><b>A. «Карточки» — главный</b>Структура та же, но 2×3 и одна строка смысла под названием</div>
+</div>
+
+<!-- Экран таро -->
+<div>
+<div class="screen">
+  <div class="statusbar"><span>9:41</span><span>▲ 87%</span></div>
+  <div class="top">
+    <div class="back"><i></i>домой</div>
+    <div class="snd"><b></b></div>
+  </div>
+  <div class="arcanename" style="margin-top:0">
+    <div class="sub">Расклад таро</div>
+  </div>
+  <div class="hero">
+    <div class="cardwrap"><img src="assets/chariot.png" alt=""></div>
+  </div>
+  <div class="arcanename">
+    <h2>Колесница</h2>
+    <div class="sub">Старший аркан · VII</div>
+  </div>
+  <div class="cta">
+    <div class="btn">ТЯНУТЬ</div>
+    <div class="hint">Нажмите — и карта сама перевернётся</div>
+  </div>
+</div>
+<div class="caption"><b>A. «Карточки» — таро</b>Изображение крупнее, одна кнопка внизу</div>
+</div>
+
+<!-- Шторка результата -->
+<div>
+<div class="screen">
+  <div class="statusbar"><span>9:41</span><span>▲ 87%</span></div>
+  <div class="top">
+    <div class="back"><i></i>домой</div>
+    <div class="snd"><b></b></div>
+  </div>
+  <div class="arcanename"><div class="sub">Расклад таро</div></div>
+  <div class="hero" style="opacity:.5">
+    <div class="cardwrap"><img src="assets/chariot.png" alt=""></div>
+  </div>
+  <div class="overlay">
+    <div class="sheet">
+      <div class="handle"></div>
+      <div class="row">
+        <div class="thumb"><img src="assets/chariot.png" alt=""></div>
+        <div>
+          <h2>Колесница</h2>
+          <div class="tagline">Старший аркан · VII</div>
+          <div class="rev">Перевёрнутая</div>
+        </div>
+      </div>
+      <p class="body">Если бы у карт были лозунги, у колесницы это было бы — «Берите всё, кроме скромности!» Ваш поезд успеха уже тронулся и, как говорится, дают — бери, бьют — беги. Однако данная карта так же символ преодоления препятствий, где решимость, сосредоточенность и сила воли превращаются в ваши личные суперсилы…</p>
+      <div class="actions"><div class="go">Прочитать целиком</div><div class="alt">Сохранить</div></div>
+    </div>
+  </div>
+</div>
+<div class="caption"><b>A. «Карточки» — результат</b>Шторка вместо затемнённого диалога, текст читается</div>
+</div>
+
+</body>
+</html>

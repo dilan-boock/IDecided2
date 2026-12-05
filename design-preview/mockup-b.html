@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вариант B — Дневник</title>
+<style>
+@font-face{font-family:'Rosarium';src:url('assets/rosarium.ttf') format('truetype');font-display:block}
+:root{
+  --bg:#191C1F; --card:#23272B; --card2:#2A2F34; --gold:#D4AF37; --gold-soft:#E8C766;
+  --ink:#F2F0EA; --muted:#98A0A6; --accent:#8AA9C0;
+  --sans:"Segoe UI","Inter",system-ui,-apple-system,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0C0E10;font-family:var(--sans);color:var(--ink);
+  display:flex;flex-wrap:wrap;gap:40px;padding:40px;justify-content:center;align-items:flex-start}
+.screen{width:390px;min-height:844px;background:var(--bg);border-radius:34px;overflow:hidden;
+  position:relative;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.statusbar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;
+  font-size:12px;color:var(--muted);flex:none}
+.header{padding:0 22px 14px;display:flex;align-items:flex-end;justify-content:space-between;flex:none}
+.brand{font-family:'Rosarium',serif;font-size:26px}
+.brand b{color:var(--gold);font-weight:400}
+.date{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#6E767C}
+.scroll{padding:0 18px;overflow:hidden;flex:1}
+.daily{background:linear-gradient(150deg,#2E3138,#21252A);border:1px solid #3B4147;border-radius:20px;
+  padding:16px;display:flex;gap:14px;align-items:center;position:relative;overflow:hidden}
+.daily:after{content:'';position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,175,55,.14),transparent 70%)}
+.daily img{width:62px;flex:none;filter:drop-shadow(0 8px 16px rgba(0,0,0,.55))}
+.daily .cap{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold)}
+.daily h3{font-family:'Rosarium',serif;font-weight:400;font-size:20px;margin:5px 0 4px}
+.daily p{font-size:11px;line-height:1.5;color:var(--muted)}
+.daily .open{margin-top:8px;font-size:11px;color:var(--gold-soft)}
+.sect{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 10px}
+.sect h4{font-family:'Rosarium',serif;font-weight:400;font-size:16px;letter-spacing:.4px}
+.sect span{font-size:10px;color:#6E767C}
+.entry{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #262B30}
+.entry .dot{width:34px;height:34px;border-radius:11px;background:var(--card2);display:grid;place-items:center;
+  flex:none;border:1px solid #343A40}
+.entry .dot img{width:20px;opacity:.85}
+.entry .dot em{font-style:normal;font-size:14px;color:var(--gold)}
+.entry .txt{flex:1}
+.entry .txt b{font-size:12.5px;font-weight:600;display:block;color:#E4E1DA}
+.entry .txt span{font-size:11px;color:var(--muted);line-height:1.45;display:block;margin-top:2px}
+.entry .when{font-size:9.5px;color:#5E666C;white-space:nowrap;padding-top:2px}
+.stats{margin-top:18px;background:var(--card);border:1px solid #2E343A;border-radius:18px;padding:14px}
+.stats .hd{display:flex;justify-content:space-between;align-items:baseline}
+.stats .hd h5{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#6E767C;font-weight:500}
+.stats .hd em{font-style:normal;font-family:'Rosarium',serif;font-size:18px;color:var(--gold)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:66px;margin-top:14px}
+.bars div{flex:1;background:linear-gradient(180deg,var(--gold),#8A6F22);border-radius:4px 4px 2px 2px;opacity:.9}
+.dock{flex:none;margin:10px 14px 20px;background:#202429;border:1px solid #31373D;border-radius:20px;
+  display:flex;justify-content:space-around;padding:9px 4px}
+.dock div{width:44px;height:40px;display:grid;place-items:center;border-radius:12px}
+.dock img{width:22px;opacity:.55}
+.dock div.on{background:#2E343A;box-shadow:inset 0 0 0 1px #3E454C}
+.dock div.on img{opacity:1}
+.dock .txtico{font-family:'Rosarium',serif;font-size:13px;color:#7A8288}
+.dock div.on .txtico{color:var(--gold)}
+.fab{position:absolute;right:20px;bottom:92px;width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(180deg,var(--gold-soft),var(--gold));display:grid;place-items:center;
+  color:#1B1E21;font-size:26px;font-weight:300;box-shadow:0 10px 26px rgba(212,175,55,.28)}
+
+/* Tarot B */
+.top{display:flex;align-items:center;justify-content:space-between;padding:0 22px 10px;flex:none}
+.back{font-size:12px;color:var(--muted);display:flex;gap:7px;align-items:center}
+.back i{width:7px;height:7px;border-left:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg)}
+.hero{flex:none;display:flex;justify-content:center;margin-top:6px}
+.cw{width:246px;height:300px;border-radius:18px;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 42%,#33373E,#1B1F23 70%);border:1px solid #3C434A;
+  box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.cw img{width:196px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}
+.ttl{text-align:center;margin-top:16px;flex:none}
+.ttl .k{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.ttl h2{font-family:'Rosarium',serif;font-weight:400;font-size:24px;margin-top:5px}
+.ttl .r{font-size:11px;color:var(--accent);margin-top:4px}
+.chips{display:flex;gap:7px;justify-content:center;margin-top:12px;flex:none}
+.chips span{font-size:10.5px;color:var(--muted);border:1px solid #343A40;border-radius:20px;padding:5px 11px}
+.body{margin:14px 22px 0;font-size:12.5px;line-height:1.62;color:#C9CFD4;flex:1;overflow:hidden;
+  mask-image:linear-gradient(#000 72%,transparent)}
+.foot{flex:none;padding:0 22px 24px;margin-top:auto}
+.btn{height:54px;border-radius:15px;background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+  color:#1B1E21;display:grid;place-items:center;font-family:'Rosarium',serif;font-size:19px;letter-spacing:1.6px}
+.caption{width:390px;font-size:12px;line-height:1.55;color:#7F878D;text-align:center}
+.caption b{color:#D4AF37;font-weight:600;display:block;margin-bottom:4px;font-size:13px}
+</style>
+</head>
+<body>
+
+<!-- Главный: лента -->
+<div>
+<div class="screen">
+  <div class="statusbar"><span>9:41</span><span>▲ 87%</span></div>
+  <div class="header">
+    <div class="brand"><b>Решала</b></div>
+    <div class="date">30 ноября</div>
+  </div>
+  <div class="scroll">
+    <div class="daily">
+      <img src="assets/star.png" alt="">
+      <div>
+        <div class="cap">Карта дня</div>
+        <h3>Звезда</h3>
+        <p>Надежда, обновление, творчество. Неплохо для вторника.</p>
+        <div class="open">Открыть →</div>
+      </div>
+    </div>
+
+    <div class="sect"><h4>История</h4><span>все решения</span></div>
+
+    <div class="entry">
+      <div class="dot"><em>◎</em></div>
+      <div class="txt"><b>Колесо фортуны</b><span>«Сжигайте мосты». Ну ладно.</span></div>
+      <div class="when">вчера</div>
+    </div>
+    <div class="entry">
+      <div class="dot"><em>▦</em></div>
+      <div class="txt"><b>Квадрат Декарта</b><span>Менять работу: за — 24, против — 11</span></div>
+      <div class="when">2 дня</div>
+    </div>
+    <div class="entry">
+      <div class="dot"><img src="assets/dnd.png" alt=""></div>
+      <div class="txt"><b>1d20</b><span>Выпало 17 — +17 к удаче</span></div>
+      <div class="when">3 дня</div>
+    </div>
+    <div class="entry">
+      <div class="dot"><em>⊙</em></div>
+      <div class="txt"><b>Монетка</b><span>Решка. Ладно, решка.</span></div>
+      <div class="when">5 дней</div>
+    </div>
+
+    <div class="stats">
+      <div class="hd"><h5>Решений за месяц</h5><em>14</em></div>
+      <div class="bars">
+        <div style="height:30%"></div><div style="height:52%"></div><div style="height:38%"></div>
+        <div style="height:74%"></div><div style="height:46%"></div><div style="height:88%"></div>
+        <div style="height:64%"></div><div style="height:42%"></div>
+      </div>
+    </div>
+  </div>
+  <div class="fab">+</div>
+  <div class="dock">
+    <div class="on"><span class="txtico">⌂</span></div>
+    <div><span class="txtico">▦</span></div>
+    <div><span class="txtico">◍</span></div>
+    <div><span class="txtico">✧</span></div>
+    <div><span class="txtico">☰</span></div>
+  </div>
+</div>
+<div class="caption"><b>B. «Дневник» — главный</b>Лента вместо меню: карта дня, история, статистика</div>
+</div>
+
+<!-- Таро B -->
+<div>
+<div class="screen">
+  <div class="statusbar"><span>9:41</span><span>▲ 87%</span></div>
+  <div class="top"><div class="back"><i></i> история</div><div class="back" style="color:var(--gold-soft)">перевёрнутая</div></div>
+  <div class="hero"><div class="cw"><img src="assets/chariot.png" alt=""></div></div>
+  <div class="ttl">
+    <div class="k">Старший аркан · VII</div>
+    <h2>Колесница</h2>
+    <div class="r">перевёрнутая</div>
+  </div>
+  <div class="chips"><span>прочитать</span><span>сохранить</span><span>поделиться</span></div>
+  <div class="body">Если бы у карт были лозунги, у колесницы это было бы — «Берите всё, кроме скромности!» Ваш поезд успеха уже тронулся и, как говорится, дают — бери, бьют — беги. Однако данная карта так же символ преодоления препятствий, где решимость, сосредоточенность и сила воли превращаются в ваши личные суперсилы. Ощутите эту мотивацию, амбициозность и контроль…</div>
+  <div class="foot"><div class="btn">ЗАПИСАТЬ В ДНЕВНИК</div></div>
+</div>
+<div class="caption"><b>B. «Дневник» — таро</b>Результат сразу становится записью, которую можно вернуть</div>
+</div>
+
+</body>
+</html>

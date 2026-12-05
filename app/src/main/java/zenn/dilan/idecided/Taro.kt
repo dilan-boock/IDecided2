@@ -38,6 +38,11 @@ class Taro : AppCompatActivity() {
         showResult()
     }
 
+    override fun onResume() {
+        super.onResume()
+        AwardBanner.check(this)
+    }
+
     override fun attachBaseContext(newBase: Context) {
 
         super.attachBaseContext(LocaleHelper.wrap(newBase))

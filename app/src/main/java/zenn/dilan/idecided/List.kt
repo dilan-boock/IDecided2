@@ -23,6 +23,11 @@ class List : AppCompatActivity() {
     private var textBut: TextView? = null
 
 
+    override fun onResume() {
+        super.onResume()
+        AwardBanner.check(this)
+    }
+
     override fun attachBaseContext(newBase: Context) {
 
 

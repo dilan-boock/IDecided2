@@ -36,6 +36,11 @@ class Money : AppCompatActivity() {
         showSheet(pendingResult, pendingText)
     }
 
+    override fun onResume() {
+        super.onResume()
+        AwardBanner.check(this)
+    }
+
     override fun attachBaseContext(newBase: Context) {
 
         super.attachBaseContext(LocaleHelper.wrap(newBase))

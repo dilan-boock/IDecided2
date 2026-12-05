@@ -25,6 +25,11 @@ class Quadrat : AppCompatActivity() {
 
     private var textBut: TextView? = null
 
+    override fun onResume() {
+        super.onResume()
+        AwardBanner.check(this)
+    }
+
     override fun attachBaseContext(newBase: Context) {
 
         super.attachBaseContext(LocaleHelper.wrap(newBase))

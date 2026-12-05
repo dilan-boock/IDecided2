@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вариант D — Дневник сомнений</title>
+<style>
+@font-face{font-family:'Rosarium';src:url('assets/rosarium.ttf') format('truetype');font-display:block}
+:root{
+  --void:#0B0A09; --panel:#16130F; --panel2:#1F1A14; --line:#2E271D;
+  --gold:#C9A227; --gold-soft:#E4C36A; --wine:#6E2230; --wine-lit:#8E2A3A;
+  --ink:#F0EAD9; --muted:#8E8677; --dim:#6C6355;
+  --sans:"Segoe UI","Inter",system-ui,-apple-system,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#070606;font-family:var(--sans);color:var(--ink);
+  display:flex;flex-wrap:wrap;gap:40px;padding:40px;justify-content:center;align-items:flex-start}
+.screen{width:390px;min-height:844px;background:var(--void);border-radius:34px;overflow:hidden;position:relative;
+  display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.8), inset 0 0 0 1px #1E1A14}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:radial-gradient(circle at 30% 0%,rgba(201,162,39,.10),transparent 55%),
+             radial-gradient(circle at 85% 95%,rgba(110,34,48,.18),transparent 55%)}
+.statusbar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;
+  font-size:12px;color:var(--dim);flex:none;position:relative;z-index:3}
+.top{display:flex;align-items:center;justify-content:space-between;padding:0 22px 10px;flex:none;z-index:3}
+.back{font-size:11px;color:var(--dim);display:flex;gap:8px;align-items:center;letter-spacing:1.4px;text-transform:uppercase}
+.back i{width:7px;height:7px;border-left:1px solid var(--dim);border-bottom:1px solid var(--dim);transform:rotate(45deg)}
+.back.act{color:var(--gold-soft);letter-spacing:1.2px}
+.scroll{padding:0 16px;flex:1;z-index:3;position:relative;overflow:hidden}
+
+/* header */
+.brand{padding:0 22px 16px;flex:none;z-index:3;position:relative}
+.brand .k{font-size:8.5px;letter-spacing:2.6px;text-transform:uppercase;color:var(--dim)}
+.brand h1{font-family:'Rosarium',serif;font-weight:400;font-size:29px;margin-top:5px;letter-spacing:.5px;
+  background:linear-gradient(180deg,#F0EAD9,#C9A227);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .sub{font-size:11px;color:#7A7164;margin-top:4px}
+
+/* day card */
+.daycard{border-radius:20px;padding:16px;display:flex;gap:14px;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 80% 10%,#2C2416 0%,#171310 58%,#100D0A 100%);
+  border:1px solid #3A2F1C;box-shadow:inset 0 0 60px rgba(201,162,39,.09),0 14px 30px rgba(0,0,0,.5)}
+.daycard:before{content:'';position:absolute;left:0;top:0;width:2px;height:100%;
+  background:linear-gradient(#C9A227,transparent 85%)}
+.daycard .minicard{width:74px;height:104px;border-radius:10px;background:#0C0B09;border:1px solid #4A3C21;
+  display:grid;place-items:center;flex:none;box-shadow:0 8px 18px rgba(0,0,0,.6)}
+.daycard .minicard img{width:58px}
+.daycard .cap{font-size:8.5px;letter-spacing:2.4px;text-transform:uppercase;color:#C9A227}
+.daycard h3{font-family:'Rosarium',serif;font-weight:400;font-size:23px;margin:5px 0 4px;letter-spacing:.4px}
+.daycard p{font-size:11px;line-height:1.5;color:#9A9182}
+.daycard .open{margin-top:9px;font-size:10.5px;color:var(--gold-soft);letter-spacing:.5px}
+.daycard .lock{margin-top:9px;font-size:10.5px;color:#6C6355;letter-spacing:.3px}
+.daycard .streak{position:absolute;right:14px;top:14px;font-size:9px;color:#7E6C33;letter-spacing:1.2px}
+
+/* section */
+.sect{display:flex;align-items:baseline;justify-content:space-between;margin:20px 4px 8px}
+.sect h4{font-family:'Rosarium',serif;font-weight:400;font-size:15px;letter-spacing:.6px;color:#E6DFCC}
+.sect span{font-size:9.5px;color:#5F584B;letter-spacing:1.2px;text-transform:uppercase}
+
+/* tools strip */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mini{border-radius:13px;padding:10px;background:linear-gradient(160deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);position:relative;min-height:64px}
+.mini:after{content:'';position:absolute;left:0;top:0;width:2px;height:100%;background:linear-gradient(#C9A227,transparent)}
+.mini.wine:after{background:linear-gradient(#8E2A3A,transparent)}
+.mini b{font-family:'Rosarium',serif;font-weight:400;font-size:12.5px;display:block;line-height:1.2;color:#EDE6D5}
+.mini em{font-style:normal;font-size:8.5px;letter-spacing:1.4px;text-transform:uppercase;color:#7D6A35;display:block;margin-bottom:3px}
+.mini.wine em{color:#9A5560}
+
+/* feed entry */
+.entry{display:flex;gap:11px;padding:12px 2px;border-bottom:1px solid #211C15}
+.entry .badge{width:32px;height:32px;border-radius:10px;background:#1C1812;border:1px solid #332B1E;
+  display:grid;place-items:center;flex:none;font-family:'Rosarium',serif;font-size:14px;color:var(--gold)}
+.entry .badge.wine{color:#B4576A}
+.entry .badge img{width:18px;opacity:.85}
+.entry .txt{flex:1;min-width:0}
+.entry .txt b{font-size:12px;font-weight:600;color:#E3DCCB;display:block}
+.entry .txt span{font-size:10.5px;color:#8E8677;display:block;margin-top:2px;line-height:1.45;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.entry .when{font-size:9px;color:#5A5346;white-space:nowrap;padding-top:2px;letter-spacing:.6px}
+
+/* chips filter */
+.filters{display:flex;gap:6px;margin:2px 0 10px;overflow:hidden}
+.filters span{font-size:10px;padding:5px 11px;border-radius:20px;border:1px solid #2E271D;color:#7A7164;white-space:nowrap}
+.filters span.on{background:rgba(201,162,39,.13);border-color:#5A4A22;color:var(--gold-soft)}
+
+/* decision card */
+.dcard{border-radius:18px;background:linear-gradient(170deg,#1D1811,#131009);border:1px solid #33291B;
+  padding:15px 15px 14px;position:relative;overflow:hidden}
+.dcard:after{content:'';position:absolute;left:0;top:0;width:2px;height:100%;background:linear-gradient(#C9A227,transparent)}
+.dcard .meta{font-size:8.5px;letter-spacing:2px;text-transform:uppercase;color:#7D6A35}
+.dcard h3{font-family:'Rosarium',serif;font-weight:400;font-size:20px;margin:6px 0 4px;line-height:1.2}
+.dcard .date{font-size:10px;color:#6C6355}
+.dcard .verdict{margin-top:13px;font-size:11px;color:#9A9182}
+.duo{display:flex;gap:8px;margin-top:9px}
+.duo div{flex:1;border-radius:11px;padding:9px 10px;border:1px solid #2E271D;background:#14110C}
+.duo div b{display:block;font-size:9px;letter-spacing:1.6px;text-transform:uppercase;color:#6C6355;font-weight:500}
+.duo div span{font-family:'Rosarium',serif;font-size:17px;color:var(--gold-soft);display:block;margin-top:3px}
+.duo div.neg span{color:#B4576A}
+.balance{margin-top:12px;height:7px;border-radius:4px;background:#2A2119;overflow:hidden;position:relative}
+.balance i{position:absolute;left:0;top:0;height:100%;width:68%;background:linear-gradient(90deg,#B8912A,#E4C36A)}
+.balance-note{display:flex;justify-content:space-between;margin-top:6px;font-size:9px;color:#6C6355;letter-spacing:.8px}
+
+/* outcome */
+.outcome{margin-top:14px;border-radius:14px;padding:12px 13px;border:1px dashed #3A3223;background:rgba(201,162,39,.04)}
+.outcome .q{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#7D6A35}
+.outcome p{font-size:11px;color:#8E8677;margin-top:5px;line-height:1.5}
+.outcome .btns{display:flex;gap:7px;margin-top:10px}
+.outcome .btns div{flex:1;height:34px;border-radius:9px;display:grid;place-items:center;font-size:10.5px;border:1px solid #33291B;color:#8E8677}
+.outcome .btns div.on{border-color:#5A4A22;color:var(--gold-soft);background:rgba(201,162,39,.08)}
+
+/* stats */
+.vitals{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.vitals div{border-radius:13px;border:1px solid var(--line);background:var(--panel);padding:11px 11px 10px}
+.vitals em{font-style:normal;font-size:8.5px;letter-spacing:1.6px;text-transform:uppercase;color:#6C6355;display:block}
+.vitals b{font-family:'Rosarium',serif;font-weight:400;font-size:22px;color:var(--gold-soft);display:block;margin-top:5px}
+.vitals s{text-decoration:none;font-size:9px;color:#5F584B;display:block;margin-top:2px}
+
+.chart{margin-top:12px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(170deg,#171310,#100D0A);padding:13px}
+.chart .hd{display:flex;justify-content:space-between;align-items:baseline}
+.chart .hd h5{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:#6C6355;font-weight:500}
+.chart .hd em{font-style:normal;font-family:'Rosarium',serif;font-size:16px;color:var(--gold-soft)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:60px;margin-top:12px}
+.bars div{flex:1;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,#C9A227,#7A5F17);opacity:.85}
+.bars div.w{background:linear-gradient(180deg,#8E2A3A,#4A1620)}
+.legend{display:flex;gap:12px;margin-top:10px;font-size:9px;color:#6C6355;letter-spacing:.6px}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;vertical-align:middle}
+
+/* dock */
+.dock{flex:none;margin:10px 14px 18px;background:#15120E;border:1px solid #2A2419;border-radius:20px;
+  display:flex;justify-content:space-around;padding:9px 4px;position:relative;z-index:3}
+.dock div{width:48px;height:40px;display:grid;place-items:center;border-radius:12px;
+  font-family:'Rosarium',serif;font-size:15px;color:#5F584B}
+.dock div.on{background:#221B12;box-shadow:inset 0 0 0 1px #3E3320;color:var(--gold-soft)}
+.fab{position:absolute;right:20px;bottom:96px;width:54px;height:54px;border-radius:50%;z-index:4;
+  background:linear-gradient(180deg,#E4C36A,#B8912A);display:grid;place-items:center;color:#120F09;
+  font-family:'Rosarium',serif;font-size:27px;box-shadow:0 12px 28px rgba(201,162,39,.28)}
+
+/* tarot hero */
+.hero{padding:0 22px;flex:none;z-index:3;position:relative}
+.cw{height:388px;border-radius:20px;display:grid;place-items:center;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 38%,#2A2318 0%,#131009 62%,#0B0A08 100%);border:1px solid #33291B;
+  box-shadow:inset 0 0 90px rgba(201,162,39,.10), 0 24px 50px rgba(0,0,0,.7)}
+.cw img{width:232px;filter:drop-shadow(0 16px 30px rgba(0,0,0,.75))}
+.corner{position:absolute;width:16px;height:16px;border:1px solid rgba(201,162,39,.45)}
+.tl{left:9px;top:9px;border-right:0;border-bottom:0}
+.tr{right:9px;top:9px;border-left:0;border-bottom:0}
+.bl{left:9px;bottom:9px;border-right:0;border-top:0}
+.br{right:9px;bottom:9px;border-left:0;border-top:0}
+.ttl{text-align:center;margin-top:16px;z-index:3;position:relative;flex:none}
+.ttl .k{font-size:8.5px;letter-spacing:3px;text-transform:uppercase;color:#7D6A35}
+.ttl h2{font-family:'Rosarium',serif;font-weight:400;font-size:26px;margin-top:6px;letter-spacing:.5px}
+.ttl .r{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:#9A5560;margin-top:6px}
+.pager{display:flex;gap:6px;justify-content:center;margin-top:14px;z-index:3}
+.pager div{width:6px;height:6px;border-radius:50%;background:#33291B}
+.pager div.on{background:var(--gold);width:18px;border-radius:3px}
+.cta{margin-top:auto;padding:16px 22px 24px;z-index:3;flex:none}
+.btn{height:56px;border-radius:14px;display:grid;place-items:center;font-family:'Rosarium',serif;font-size:20px;
+  letter-spacing:3px;color:#120F09;background:linear-gradient(180deg,#E4C36A,#B8912A);
+  box-shadow:0 12px 30px rgba(201,162,39,.18), inset 0 1px 0 rgba(255,255,255,.28)}
+.hint{text-align:center;font-size:10px;color:#5A5348;margin-top:10px;letter-spacing:1.2px}
+
+/* sheet */
+.overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,6,.55),rgba(7,6,6,.88));
+  display:flex;align-items:flex-end;z-index:5}
+.sheet{background:linear-gradient(180deg,#1A150F,#100D0A);width:100%;border-radius:24px 24px 0 0;
+  padding:10px 20px 24px;border-top:1px solid #3E3320;box-shadow:0 -20px 50px rgba(0,0,0,.75)}
+.handle{width:44px;height:4px;border-radius:3px;background:#4E4433;margin:0 auto 15px}
+.sheet .row{display:flex;gap:13px;align-items:flex-start}
+.sheet .thumb{width:60px;height:84px;border-radius:9px;background:#0C0B09;border:1px solid #4A3C21;
+  display:grid;place-items:center;flex:none}
+.sheet .thumb img{width:46px}
+.sheet h2{font-family:'Rosarium',serif;font-weight:400;font-size:21px;letter-spacing:.3px}
+.sheet .k{font-size:8.5px;letter-spacing:2.2px;text-transform:uppercase;color:#7D6A35;margin-top:4px}
+.sheet p.body{font-size:12px;line-height:1.6;color:#BDB4A2;margin-top:14px;height:104px;overflow:hidden;
+  mask-image:linear-gradient(#000 76%,transparent)}
+.field{margin-top:14px;border-radius:11px;border:1px solid #2E271D;background:#14110C;padding:10px 12px;
+  font-size:11.5px;color:#6C6355}
+.field.on{border-color:#5A4A22;color:#E6DFCC}
+.actions{display:flex;gap:9px;margin-top:14px}
+.actions div{flex:1;height:46px;border-radius:12px;display:grid;place-items:center;font-size:11.5px;letter-spacing:.6px}
+.actions .go{background:linear-gradient(180deg,#E4C36A,#B8912A);color:#120F09;font-family:'Rosarium',serif;font-size:15px;letter-spacing:1.6px}
+.actions .alt{border:1px solid #3E3320;color:#8E8677}
+
+.caption{width:390px;font-size:12px;line-height:1.55;color:#7B7467;text-align:center}
+.caption b{color:#D4AF37;font-weight:600;display:block;margin-bottom:4px;font-size:13px}
+</style>
+</head>
+<body>
+
+<!-- 1. Сегодня -->
+<div>
+<div class="screen">
+  <div class="grain"></div>
+  <div class="statusbar"><span>9:41</span><span>▲ 87%</span></div>
+  <div class="brand">
+    <div class="k">Дневник сомнений</div>
+    <h1>Решала</h1>
+    <div class="sub">Понедельник, 30 ноября · одно решение за раз</div>
+  </div>
+  <div class="scroll">
+    <div class="daycard">
+      <div class="streak">3 ДНЯ ПОДРЯД</div>
+      <div class="minicard"><img src="assets/star.png" alt=""></div>
+      <div>
+        <div class="cap">Карта дня</div>
+        <h3>Звезда</h3>
+        <p>Надежда, обновление, творчество. Неплохо для понедельника.</p>
+        <div class="open">Открыть текст →</div>
+      </div>
+    </div>
+
+    <div class="sect"><h4>Чем помочь?</h4><span>6 инструментов</span></div>
+    <div class="strip">
+      <div class="mini"><em>Обдумать</em><b>Квадрат Декарта</b></div>
+      <div class="mini"><em>Обдумать</em><b>Лист баланса</b></div>
+      <div class="mini wine"><em>Случай</em><b>Монетка</b></div>
+      <div class="mini wine"><em>Случай</em><b>Колесо фортуны</b></div>
+      <div class="mini"><em>Судьба</em><b>Таро</b></div>
+      <div class="mini"><em>Судьба</em><b>1d20</b></div>
+    </div>
+
+    <div class="sect"><h4>Последнее</h4><span>все решения</span></div>
+    <div class="entry">
+      <div class="badge wine">◎</div>
+      <div class="txt"><b>Колесо фортуны</b><span>«Сжигайте мосты». Ну ладно.</span></div>
+      <div class="when">вчера</div>
+    </div>
+    <div class="entry">
+      <div class="badge">▦</div>
+      <div class="txt"><b>Квадрат Декарта · Менять работу?</b><span>За — 24, против — 11</span></div>
+      <div class="when">2 дня</div>
+    </div>
+    <div class="entry">
+      <div class="badge"><img src="assets/dnd.png" alt=""></div>
+      <div class="txt"><b>1d20</b><span>Выпало 17 — +17 к удаче</span></div>
+      <div class="when">3 дня</div>
+    </div>
+  </div>
+  <div class="fab">+</div>
+  <div class="dock">
+    <div class="on">⌂</div><div>▦</div><div>◍</div><div>✧</div><div>☰</div>
+  </div>
+</div>
+<div class="caption"><b>D · 1. Сегодня</b>Карта дня + инструменты + последние решения в одном экране</div>
+</div>
+
+<!-- 2. Лента -->
+<div>
+<div class="screen">
+  <div class="grain"></div>
+  <div class="statusbar"><span>9:41</span><span>▲ 87%</span></div>
+  <div class="top"><div class="back">домой</div><div class="back act">ноябрь 2026</div></div>
+  <div class="scroll">
+    <div class="sect" style="margin-top:0"><h4>Мои решения</h4><span>14 записей</span></div>
+    <div class="filters">
+      <span class="on">Все</span><span>Обдумать</span><span>Случай</span><span>Судьба</span>
+    </div>
+
+    <div class="entry">
+      <div class="badge wine">◎</div>
+      <div class="txt"><b>Колесо фортуны</b><span>«Сжигайте мосты, обрубайте возможности…»</span></div>
+      <div class="when">29 ноя</div>
+    </div>
+    <div class="entry">
+      <div class="badge">▦</div>
+      <div class="txt"><b>Менять работу?</b><span>Квадрат Декарта · итог сохранён</span></div>
+      <div class="when">28 ноя</div>
+    </div>
+    <div class="entry">
+      <div class="badge">✧</div>
+      <div class="txt"><b>Колесница · перевёрнутая</b><span>Таро · «Берите всё, кроме скромности!»</span></div>
+      <div class="when">26 ноя</div>
+    </div>
+    <div class="entry">
+      <div class="badge"><img src="assets/dnd.png" alt=""></div>
+      <div class="txt"><b>1d20</b><span>+17 к удаче</span></div>
+      <div class="when">25 ноя</div>
+    </div>
+    <div class="entry">
+      <div class="badge wine">⊙</div>
+      <div class="txt"><b>Монетка</b><span>Решка. Ладно, решка.</span></div>
+      <div class="when">23 ноя</div>
+    </div>
+    <div class="entry">
+      <div class="badge">⚖</div>
+      <div class="txt"><b>Переезжать в Питер?</b><span>Лист баланса · за 18 / против 21</span></div>
+      <div class="when">19 ноя</div>
+    </div>
+    <div class="entry">
+      <div class="badge">✧</div>
+      <div class="txt"><b>Луна</b><span>Таро · прямого положения</span></div>
+      <div class="when">16 ноя</div>
+    </div>
+  </div>
+  <div class="dock">
+    <div>⌂</div><div class="on">▦</div><div>◍</div><div>✧</div><div>☰</div>
+  </div>
+</div>
+<div class="caption"><b>D · 2. Лента</b>Вся история решений с фильтрами по типу инструмента</div>
+</div>
+
+<!-- 3. Решение -->
+<div>
+<div class="screen">
+  <div class="grain"></div>
+  <div class="statusbar"><span>9:41</span><span>▲ 87%</span></div>
+  <div class="top"><div class="back"><i></i>лента</div><div class="back act">28 ноября</div></div>
+  <div class="scroll">
+    <div class="dcard">
+      <div class="meta">Квадрат Декарта</div>
+      <h3>Менять работу?</h3>
+      <div class="date">Создано 28.11.2026 · 4 вопроса</div>
+      <div class="duo">
+        <div><b>За</b><span>24</span></div>
+        <div class="neg"><b>Против</b><span>11</span></div>
+      </div>
+      <div class="balance"><i></i></div>
+      <div class="balance-note"><span>ЗА 24</span><span>ПРОТИВ 11</span></div>
+      <div class="verdict">Итог: сумма причин за решение превышает сумму против на 13.</div>
+    </div>
+
+    <div class="outcome">
+      <div class="q">Ну и как прошло?</div>
+      <p>Через неделю приложение спросит — поставили ли вы галочку? Так появится статистика решений.</p>
+      <div class="btns"><div class="on">Сбылось</div><div>Не вышло</div><div>Пока рано</div></div>
+    </div>
+
+    <div class="vitals">
+      <div><em>Решений</em><b>14</b><s>за месяц</s></div>
+      <div><em>Серия</em><b>3</b><s>дня подряд</s></div>
+      <div><em>Точность</em><b>71%</b><s>«сбылось»</s></div>
+    </div>
+
+    <div class="chart">
+      <div class="hd"><h5>Обдуманные vs случайные</h5><em>14</em></div>
+      <div class="bars">
+        <div style="height:34%"></div><div class="w" style="height:52%"></div><div style="height:44%"></div>
+        <div class="w" style="height:30%"></div><div style="height:76%"></div><div class="w" style="height:88%"></div>
+        <div style="height:48%"></div><div class="w" style="height:62%"></div>
+      </div>
+      <div class="legend"><span><i style="background:#C9A227"></i>обдумать</span><span><i style="background:#8E2A3A"></i>случай</span></div>
+    </div>
+  </div>
+  <div class="dock">
+    <div>⌂</div><div class="on">▦</div><div>◍</div><div>✧</div><div>☰</div>
+  </div>
+</div>
+<div class="caption"><b>D · 3. Решение</b>Итог, полоса баланса, отметка «сбылось» и статистика</div>
+</div>
+
+<!-- 4. Таро -->
+<div>
+<div class="screen">
+  <div class="grain"></div>
+  <div class="statusbar"><span>9:41</span><span>▲ 87%</span></div>
+  <div class="top"><div class="back"><i></i>домой</div><div class="back act">звук вкл</div></div>
+  <div class="hero">
+    <div class="cw">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <img src="assets/chariot.png" alt="">
+    </div>
+  </div>
+  <div class="ttl">
+    <div class="k">Старший аркан · VII</div>
+    <h2>Колесница</h2>
+    <div class="r">прямое положение</div>
+  </div>
+  <div class="pager"><div class="on"></div><div></div><div></div><div></div></div>
+  <div class="cta">
+    <div class="btn">ТЯНУТЬ</div>
+    <div class="hint">КАРТА ПЕРЕВЕРНЁТСЯ САМА · СОХРАНИТСЯ В ДНЕВНИК</div>
+  </div>
+  <div class="dock">
+    <div>⌂</div><div>▦</div><div>◍</div><div class="on">✧</div><div>☰</div>
+  </div>
+</div>
+<div class="caption"><b>D · 4. Таро</b>Тот же тёмный стиль, но теперь запись сохраняется</div>
+</div>
+
+<!-- 5. Сохранение -->
+<div>
+<div class="screen">
+  <div class="grain"></div>
+  <div class="statusbar"><span>9:41</span><span>▲ 87%</span></div>
+  <div class="top"><div class="back"><i></i>домой</div><div class="back act">звук вкл</div></div>
+  <div class="hero" style="opacity:.4">
+    <div class="cw"><img src="assets/chariot.png" alt=""></div>
+  </div>
+  <div class="ttl" style="opacity:.4">
+    <div class="k">Старший аркан · VII</div>
+    <h2>Колесница</h2>
+  </div>
+  <div class="overlay">
+    <div class="sheet">
+      <div class="handle"></div>
+      <div class="row">
+        <div class="thumb"><img src="assets/chariot.png" alt=""></div>
+        <div>
+          <h2>Сохранить в дневник?</h2>
+          <div class="k">Колесница · прямое положение</div>
+        </div>
+      </div>
+      <div class="field on">Менять работу? · важное решение</div>
+      <div class="field">Добавить заметку…</div>
+      <p class="body">Если бы у карт были лозунги, у колесницы это было бы — «Берите всё, кроме скромности!» Ваш поезд успеха уже тронулся и, как говорится, дают — бери, бьют — беги…</p>
+      <div class="actions"><div class="go">СОХРАНИТЬ</div><div class="alt">Не сейчас</div></div>
+    </div>
+  </div>
+</div>
+<div class="caption"><b>D · 5. Сохранение</b>Решение привязывается к вопросу и попадает в ленту</div>
+</div>
+
+<!-- 6. Статистика/профиль -->
+<div>
+<div class="screen">
+  <div class="grain"></div>
+  <div class="statusbar"><span>9:41</span><span>▲ 87%</span></div>
+  <div class="top"><div class="back"><i></i>домой</div><div class="back act">ноябрь</div></div>
+  <div class="scroll">
+    <div class="sect" style="margin-top:0"><h4>Итоги месяца</h4><span>30 дней</span></div>
+    <div class="vitals">
+      <div><em>Решений</em><b>14</b><s>+4 к октябрю</s></div>
+      <div><em>Серия</em><b>3</b><s>дня</s></div>
+      <div><em>Вопросов</em><b>6</b><s>с сохранением</s></div>
+    </div>
+
+    <div class="chart">
+      <div class="hd"><h5>Решения по неделям</h5><em>14</em></div>
+      <div class="bars">
+        <div style="height:22%"></div><div style="height:38%"></div><div style="height:66%"></div><div style="height:92%"></div>
+      </div>
+      <div class="legend"><span>4 недели</span></div>
+    </div>
+
+    <div class="sect"><h4>Достижения</h4><span>3 из 12</span></div>
+    <div class="strip">
+      <div class="mini"><em>Получено</em><b>Первое решение</b></div>
+      <div class="mini"><em>Получено</em><b>Неделя съедена</b></div>
+      <div class="mini"><em>Получено</em><b>22 аркана</b></div>
+    </div>
+    <div class="strip" style="margin-top:8px">
+      <div class="mini" style="opacity:.4"><em>Скрыто</em><b>Монетку бросили 100 раз</b></div>
+      <div class="mini" style="opacity:.4"><em>Скрыто</em><b>Месяц без сомнений</b></div>
+      <div class="mini" style="opacity:.4"><em>Скрыто</em><b>Решил и не пожалел</b></div>
+    </div>
+
+    <div class="dcard" style="margin-top:14px;border-style:dashed">
+      <div class="meta">Настройки</div>
+      <h3 style="font-size:17px;margin-bottom:6px">Напоминание о решениях</h3>
+      <div class="date" style="line-height:1.6">Спрашиваем, сбылось ли, через<br>7 дней. Выключено.</div>
+      <div class="balance-note" style="margin-top:10px;justify-content:flex-end"><span style="color:#C9A227">ВКЛЮЧИТЬ →</span></div>
+    </div>
+  </div>
+  <div class="dock">
+    <div>⌂</div><div>▦</div><div>◍</div><div>✧</div><div class="on">☰</div>
+  </div>
+</div>
+<div class="caption"><b>D · 6. Итоги</b>Статистика месяца, достижения и напоминания</div>
+</div>
+
+</body>
+</html>

@@ -35,6 +35,11 @@ class Fortuna : AppCompatActivity() {
         showSheet(pendingSector)
     }
 
+    override fun onResume() {
+        super.onResume()
+        AwardBanner.check(this)
+    }
+
     override fun attachBaseContext(newBase: Context) {
 
         super.attachBaseContext(LocaleHelper.wrap(newBase))
@@ -122,6 +127,7 @@ class Fortuna : AppCompatActivity() {
     }
 
     private fun showSheet(sector: Int) {
+        zenn.dilan.idecided.model.Achievements.trackWheel(this, sector)
         val f = DialogFragmentInfo()
         f.arguments = Bundle().apply {
             putString("tool", Tools.TOOL_FORTUNA)
