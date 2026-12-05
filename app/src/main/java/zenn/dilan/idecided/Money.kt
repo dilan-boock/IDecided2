@@ -174,6 +174,11 @@ class Money : AppCompatActivity() {
             putString("tool", Tools.TOOL_MONEY)
             putString("title", getString(R.string.but3))
             putString("body", text)
+            putInt("counter", when (imageRes) {
+                R.drawable.money_yes -> 1
+                R.drawable.money_hz -> 3
+                else -> 2
+            })
             putInt("imageRes", imageRes)
         }
         f.show(supportFragmentManager, "coin")

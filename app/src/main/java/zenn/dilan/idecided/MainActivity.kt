@@ -24,6 +24,7 @@ import zenn.dilan.idecided.model.Award
 import zenn.dilan.idecided.model.AwardState
 import zenn.dilan.idecided.model.Daily
 import zenn.dilan.idecided.model.Db
+import zenn.dilan.idecided.model.EntryText
 import zenn.dilan.idecided.model.Entry
 import zenn.dilan.idecided.model.Tarot
 import zenn.dilan.idecided.model.ToolMeta
@@ -38,7 +39,6 @@ class MainActivity : AppCompatActivity() {
         const val TAB_HOME = 0
         const val TAB_HISTORY = 1
         const val TAB_ACHIEVEMENTS = 2
-        const val TAB_SETTINGS = 3
     }
 
     private val dateFormat: SimpleDateFormat by lazy {
@@ -66,7 +66,7 @@ class MainActivity : AppCompatActivity() {
             SimpleDateFormat("EEEE, d MMMM", Locale("ru")).format(Date()) + " · " + getString(R.string.today_sub)
 
         Prefs.setFlag(this, "first_launch", true)
-        findViewById<View>(R.id.trophy)?.setOnClickListener { showTab(TAB_ACHIEVEMENTS) }
+        findViewById<View>(R.id.settingsButton)?.setOnClickListener { openSettings() }
 
         buildToolsGrid()
         buildDock()
@@ -78,6 +78,7 @@ class MainActivity : AppCompatActivity() {
         if (Prefs.notifEnabled(this)) Notifier.scheduleNext(this)
         handleNotifIntent(intent)
         if (tab == TAB_HISTORY) showTab(TAB_HISTORY, animate = false)
+        if (!Prefs.langPicked(this)) findViewById<View>(R.id.main).post { askLanguage() }
     }
 
     override fun onResume() {
@@ -181,7 +182,6 @@ class MainActivity : AppCompatActivity() {
             when (index) {
                 TAB_HISTORY -> showTab(TAB_HISTORY)
                 TAB_ACHIEVEMENTS -> showTab(TAB_ACHIEVEMENTS)
-                TAB_SETTINGS -> showTab(TAB_SETTINGS)
                 else -> showTab(TAB_HOME)
             }
         }
@@ -193,30 +193,25 @@ class MainActivity : AppCompatActivity() {
         val home = findViewById<View>(R.id.scroll)
         val history = findViewById<View>(R.id.historyPanel)
         val awards = findViewById<View>(R.id.achievementsPanel)
-        val settings = findViewById<View>(R.id.settingsPanel)
-        if (home == null || history == null || awards == null || settings == null) return
+        if (home == null || history == null || awards == null) return
         home.visibility = if (index == TAB_HOME) View.VISIBLE else View.GONE
         history.visibility = if (index == TAB_HISTORY) View.VISIBLE else View.GONE
         awards.visibility = if (index == TAB_ACHIEVEMENTS) View.VISIBLE else View.GONE
-        settings.visibility = if (index == TAB_SETTINGS) View.VISIBLE else View.GONE
         if (index == TAB_HISTORY) {
             if (historyPanel == null) {
                 historyPanel = HistoryPanel(this, history) { id -> openEntry(id) }.also { it.attach() }
             } else historyPanel?.render()
         } else if (index == TAB_ACHIEVEMENTS) {
             renderAchievements()
-        } else if (index == TAB_SETTINGS) {
-            renderSettings()
         } else {
             renderRecent()
         }
         findViewById<DockView>(R.id.dock)?.select(index, animate = animate)
         if (animate) {
             val target = when (index) {
-                TAB_HOME -> home
                 TAB_HISTORY -> history
                 TAB_ACHIEVEMENTS -> awards
-                else -> settings
+                else -> home
             }
             target.alpha = 0f
             target.animate().alpha(1f).setDuration(180).start()
@@ -298,28 +293,214 @@ class MainActivity : AppCompatActivity() {
         })
         return card
     }
-    private fun renderSettings() {
+    private var settingsDialog: android.app.AlertDialog? = null
+
+    private fun openSettings() {
+        if (settingsDialog?.isShowing == true) return
         val d = resources.displayMetrics.density
-        val sound = findViewById<TextView>(R.id.setSound)
-        val ru = findViewById<TextView>(R.id.setRu)
-        val en = findViewById<TextView>(R.id.setEn)
-        val muted = Sound.isMuted(this)
-        sound.text = getString(if (muted) R.string.sound_off_label else R.string.sound_on_label)
-        sound.isSelected = !muted
-        sound.setTextColor(ContextCompat.getColor(this, if (muted) R.color.muted else R.color.gold_soft))
-        sound.setOnClickListener {
-            Sound.setMuted(this, !Sound.isMuted(this))
-            renderSettings()
+        fun dp(v: Int) = (v * d).toInt()
+        val goldSoft = ContextCompat.getColor(this, R.color.gold_soft)
+        val mutedColor = ContextCompat.getColor(this, R.color.muted)
+        val dim = ContextCompat.getColor(this, R.color.dim)
+        val inkDim = ContextCompat.getColor(this, R.color.ink_dim)
+
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(24), dp(20), dp(24), dp(8))
         }
-        val lang = Prefs.language(this)
-        ru.isSelected = lang != "en"
-        en.isSelected = lang == "en"
-        ru.setTextColor(ContextCompat.getColor(this, if (ru.isSelected) R.color.gold_soft else R.color.muted))
-        en.setTextColor(ContextCompat.getColor(this, if (en.isSelected) R.color.gold_soft else R.color.muted))
-        ru.setOnClickListener { if (Prefs.language(this) != "ru") toggleLanguage() }
-        en.setOnClickListener { if (Prefs.language(this) != "en") toggleLanguage() }
+        content.addView(TextView(this).apply {
+            text = getString(R.string.settings)
+            textSize = 22f
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            setTextColor(goldSoft)
+        })
+
+        content.addView(TextView(this).apply {
+            text = getString(R.string.sound).uppercase()
+            textSize = 12f
+            letterSpacing = 0.14f
+            setTextColor(dim)
+            setPadding(0, dp(18), 0, 0)
+        })
+        val sound = TextView(this).apply {
+            val muted = Sound.isMuted(this@MainActivity)
+            text = getString(if (muted) R.string.sound_off_label else R.string.sound_on_label)
+            textSize = 16f
+            isSelected = !muted
+            setTextColor(if (muted) mutedColor else goldSoft)
+            background = ContextCompat.getDrawable(this@MainActivity, R.drawable.chip_bg)
+            setPadding(dp(16), dp(8), dp(16), dp(8))
+            val lp = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            lp.topMargin = dp(10)
+            layoutParams = lp
+            setOnClickListener {
+                Sound.setMuted(this@MainActivity, !Sound.isMuted(this@MainActivity))
+                val nowMuted = Sound.isMuted(this@MainActivity)
+                text = getString(if (nowMuted) R.string.sound_off_label else R.string.sound_on_label)
+                isSelected = !nowMuted
+                setTextColor(if (nowMuted) mutedColor else goldSoft)
+            }
+        }
+        content.addView(sound)
+
+        content.addView(TextView(this).apply {
+            text = getString(R.string.language).uppercase()
+            textSize = 12f
+            letterSpacing = 0.14f
+            setTextColor(dim)
+            setPadding(0, dp(18), 0, 0)
+        })
+        val langs = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            val lp = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            lp.topMargin = dp(10)
+            layoutParams = lp
+        }
+        fun chip(label: String, code: String): TextView = TextView(this).apply {
+            text = label
+            textSize = 16f
+            background = ContextCompat.getDrawable(this@MainActivity, R.drawable.chip_bg)
+            setPadding(dp(18), dp(8), dp(18), dp(8))
+            val active = Prefs.language(this@MainActivity) != "en" == (code == "ru")
+            setTextColor(if (active || Prefs.language(this@MainActivity) == code) goldSoft else mutedColor)
+            setOnClickListener {
+                if (Prefs.language(this@MainActivity) != code) {
+                    settingsDialog?.dismiss()
+                    toggleLanguage()
+                }
+            }
+        }
+        val ru = chip(getString(R.string.lang_ru), "ru")
+        val en = chip(getString(R.string.lang_en), "en")
+        val enLp = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        enLp.marginStart = dp(8)
+        langs.addView(ru)
+        langs.addView(en, enLp)
+        content.addView(langs)
+
+        content.addView(TextView(this).apply {
+            text = getString(R.string.about_app).uppercase()
+            textSize = 12f
+            letterSpacing = 0.14f
+            setTextColor(dim)
+            setPadding(0, dp(18), 0, 0)
+        })
+        content.addView(TextView(this).apply {
+            text = getString(R.string.about_text)
+            textSize = 15f
+            setTextColor(inkDim)
+            setPadding(0, dp(8), 0, 0)
+        })
+        content.addView(TextView(this).apply {
+            text = getString(R.string.infoOut1)
+            textSize = 15f
+            setTextColor(goldSoft)
+            gravity = android.view.Gravity.END
+            setPadding(0, dp(18), 0, dp(6))
+            setOnClickListener { settingsDialog?.dismiss() }
+        })
+
+        val dialog = android.app.AlertDialog.Builder(this)
+            .setView(android.widget.ScrollView(this).apply {
+                addView(content)
+                isFillViewport = true
+            })
+            .create()
+        dialog.window?.setBackgroundDrawableResource(R.drawable.gold_block_bg)
+        settingsDialog = dialog
+        dialog.show()
     }
 
+
+    private var langDialog: android.app.AlertDialog? = null
+
+    private fun askLanguage() {
+        if (langDialog?.isShowing == true) return
+        val d = resources.displayMetrics.density
+        fun dp(v: Int) = (v * d).toInt()
+        val goldSoft = ContextCompat.getColor(this, R.color.gold_soft)
+        val mutedColor = ContextCompat.getColor(this, R.color.muted)
+        val inkDim = ContextCompat.getColor(this, R.color.ink_dim)
+        val dimColor = ContextCompat.getColor(this, R.color.dim)
+        val current = Prefs.language(this)
+
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(26), dp(22), dp(26), dp(10))
+        }
+        content.addView(TextView(this).apply {
+            text = getString(R.string.brand_sub)
+            textSize = 24f
+            setTextColor(goldSoft)
+            gravity = android.view.Gravity.CENTER_HORIZONTAL
+        })
+        content.addView(TextView(this).apply {
+            text = getString(R.string.pick_language)
+            textSize = 16f
+            setTextColor(inkDim)
+            gravity = android.view.Gravity.CENTER_HORIZONTAL
+            setPadding(0, dp(6), 0, 0)
+        })
+        content.addView(TextView(this).apply {
+            text = getString(R.string.pick_language_hint)
+            textSize = 13f
+            setTextColor(dimColor)
+            gravity = android.view.Gravity.CENTER_HORIZONTAL
+            setPadding(0, dp(6), 0, 0)
+        })
+
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            val lp = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            lp.topMargin = dp(20)
+            layoutParams = lp
+        }
+        fun pick(label: String, code: String): TextView = TextView(this).apply {
+            text = label
+            textSize = 17f
+            gravity = android.view.Gravity.CENTER
+            background = ContextCompat.getDrawable(this@MainActivity, R.drawable.chip_bg)
+            setPadding(dp(10), dp(12), dp(10), dp(12))
+            setTextColor(if (current == code) goldSoft else mutedColor)
+            setOnClickListener {
+                Prefs.setLanguage(this@MainActivity, code)
+                Prefs.setLangPicked(this@MainActivity)
+                langDialog?.dismiss()
+                langDialog = null
+                startActivity(Intent(this@MainActivity, MainActivity::class.java))
+                finish()
+            }
+        }
+        val ru = pick(getString(R.string.lang_ru), "ru")
+        val en = pick(getString(R.string.lang_en), "en")
+        val rlp = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        val elp = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        elp.marginStart = dp(10)
+        row.addView(ru, rlp)
+        row.addView(en, elp)
+        content.addView(row)
+
+        val dialog = android.app.AlertDialog.Builder(this)
+            .setView(content)
+            .create()
+        dialog.setCancelable(false)
+        dialog.setCanceledOnTouchOutside(false)
+        dialog.window?.setBackgroundDrawableResource(R.drawable.gold_block_bg)
+        langDialog = dialog
+        dialog.show()
+    }
     private fun openEntry(id: Long) {
         startActivity(Intent(this, DecisionActivity::class.java).putExtra("entryId", id))
     }
@@ -354,7 +535,7 @@ class MainActivity : AppCompatActivity() {
 
         val card = Tarot.byIndex(saved)
         image.setImageResource(card.imageRes)
-        title.setText(card.titleRes)
+        title.text = getString(card.titleRes)
         textView.text = getString(card.uprightRes)
         button.text = getString(R.string.open_text)
         cardView.setOnClickListener {
@@ -388,7 +569,7 @@ class MainActivity : AppCompatActivity() {
             image.setAlpha(0f)
             image.setImageResource(card.imageRes)
             image.animate().alpha(1f).setDuration(360).start()
-            title.setText(card.titleRes)
+            title.text = getString(card.titleRes)
             textView.text = getString(card.uprightRes)
             open.text = getString(R.string.open_text)
             showResult(Tools.TOOL_DAY_CARD, getString(card.titleRes), getString(card.uprightRes), card.imageRes)
@@ -538,14 +719,14 @@ class MainActivity : AppCompatActivity() {
             setPadding((11 * d).toInt(), 0, 0, 0)
         }
         texts.addView(TextView(this).apply {
-            text = e.title
+            text = EntryText.title(this@MainActivity, e)
             setTextColor(ContextCompat.getColor(this@MainActivity, R.color.ink_dim))
             textSize = 15f
             maxLines = 1
             ellipsize = android.text.TextUtils.TruncateAt.END
         })
         texts.addView(TextView(this).apply {
-            text = e.body.ifEmpty { e.title }.replace('\n', ' ')
+            text = EntryText.body(this@MainActivity, e).ifEmpty { EntryText.title(this@MainActivity, e) }.replace('\n', ' ')
             setTextColor(ContextCompat.getColor(this@MainActivity, R.color.dim))
             textSize = 13f
             maxLines = 1

@@ -24,8 +24,7 @@ class DockView @JvmOverloads constructor(
     private val items = listOf(
         context.getString(R.string.nav_home) to R.drawable.ic_dock_home,
         context.getString(R.string.nav_history) to R.drawable.ic_dock_idea,
-        context.getString(R.string.nav_achievements) to R.drawable.ic_trophy,
-        context.getString(R.string.settings) to R.drawable.ic_dock_settings
+        context.getString(R.string.nav_achievements) to R.drawable.ic_trophy
     )
 
     init {

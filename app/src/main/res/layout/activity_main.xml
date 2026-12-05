@@ -90,20 +90,22 @@
                         android:layout_height="1dp"
                         android:layout_weight="1" />
 
+
                     <FrameLayout
-                        android:id="@+id/trophy"
+                        android:id="@+id/settingsButton"
                         android:layout_width="42dp"
                         android:layout_height="42dp"
+                        android:layout_marginStart="10dp"
                         android:background="@drawable/pill_bg"
                         android:clickable="true"
                         android:focusable="true"
-                        android:contentDescription="@string/nav_achievements">
+                        android:contentDescription="@string/settings">
 
                         <ImageView
                             android:layout_width="22dp"
                             android:layout_height="22dp"
                             android:layout_gravity="center"
-                            android:src="@drawable/ic_trophy"
+                            android:src="@drawable/ic_dock_settings"
                             app:tint="@color/gold_soft" />
                     </FrameLayout>
                 </LinearLayout>
@@ -370,16 +372,7 @@
 
         <include layout="@layout/panel_achievements" />
     </FrameLayout>
-    <include
-        android:id="@+id/settingsPanel"
-        layout="@layout/panel_settings"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/dockFrame" />
+
 
 
     <FrameLayout

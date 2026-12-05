@@ -167,4 +167,302 @@ Chasing a ghostly prize with all your might" - Noize MC</string>
     <string name="textIn3">Importance selected:</string>
     <string name="result">The result!</string>
     <string name="streak_format">%d days in a row</string>
+    <string name="about_boosty">Boosty · support the author</string>
+    <string name="about_telegram">Telegram · follow updates</string>
+    <string name="about_text">Reshala is a diary of doubts. Six tools: two for honest weighing, four for trusting chance when there is nothing left to weigh. Every decision can be saved and revisited later. The app works offline and sends nothing to a server.</string>
+    <string name="add">ADD</string>
+    <string name="add_entry">Add a reason</string>
+    <string name="all_decisions">all decisions</string>
+    <string name="back_label">back</string>
+    <string name="brand">Diary of doubts</string>
+    <string name="cancel">Cancel</string>
+    <string name="card_of_day">Card of the day</string>
+    <string name="coin_heads">Yes</string>
+    <string name="sector_label">Sector %1$d</string>
+    <string name="coin_tails">No</string>
+    <string name="coin_maybe">Maybe</string>
+    <string name="delete_entry">Delete entry</string>
+    <string name="note_title">Note</string>
+    <string name="note_empty">Write down how it went: a short text or by hand.</string>
+    <string name="note_add">Add a note</string>
+    <string name="note_edit">Edit</string>
+    <string name="note_cancel">Cancel</string>
+    <string name="note_delete">Delete</string>
+    <string name="note_delete_ask">Delete the note?</string>
+    <string name="note_delete_body">The note text and drawing will be deleted. The decision entry stays.</string>
+    <string name="note_delete_ok">Delete</string>
+    <string name="note_delete_cancel">Keep</string>
+    <string name="note_hint">Briefly, how it went…</string>
+    <string name="note_save">Save</string>
+    <string name="note_clear">Clear</string>
+    <string name="note_erase">Eraser</string>
+    <string name="note_pen">Pen</string>
+    <string name="note_mode_text">Text</string>
+    <string name="note_mode_draw">By hand</string>
+    <string name="note_mode_pen">Pen</string>
+    <string name="note_mode_erase">Eraser</string>
+    <string name="enter_reason">What is this reason?</string>
+    <string name="filter_all">All</string>
+    <string name="footer">© Dilan Zenn 2026</string>
+    <string name="history">My decisions</string>
+    <string name="home_label">home</string>
+    <string name="how_did_hint">The app will ask later — that is how decision stats appear.</string>
+    <string name="how_did_it_go">So how did it go?</string>
+    <string name="how_help">What can I help with?</string>
+    <string name="understood">Got it</string>
+    <string name="kicker_question">Question</string>
+    <string name="question_hint">The question you are sorting out</string>
+    <string name="question_title">What are you deciding?</string>
+    <string name="question_body_short">The question will caption the result and be saved to history.</string>
+    <string name="question_body">State the question once — it will caption the result and be saved to history.</string>
+    <string name="question_start">Start</string>
+    <string name="question_skip">Skip</string>
+    <string name="no_question">No question</string>
+    <string name="question_label">Question</string>
+    <string name="kind_chance">Chance</string>
+    <string name="kind_fate">Fate</string>
+    <string name="kind_think">Think</string>
+    <string name="luck_locked">Luck for today is spent — until tomorrow</string>
+    <string name="luck_of_day">Luck of the day</string>
+    <string name="luck_open">Open for the day</string>
+    <string name="luck_roll">ROLL</string>
+    <string name="next">NEXT</string>
+    <string name="no_decisions">Empty for now. Your first decision will appear here.</string>
+    <string name="not_now">Not now</string>
+    <string name="open_text">Open the text &gt;</string>
+    <string name="day_card_pull">PULL A CARD</string>
+    <string name="day_card_pulling">Pulling the card…</string>
+    <string name="day_card_pulling_hint">Quiet. What the day holds is about to show.</string>
+    <string name="dice_rolling">Rolling the dice…</string>
+    <string name="day_card_locked">The card of the day is still closed. Pull it — you will read the text afterwards.</string>
+    <string name="day_card_already_saved">Already saved today</string>
+    <string name="outcome_good">Good decision</string>
+    <string name="outcome_bad">Bad decision</string>
+    <string name="outcome_unclear">Unclear</string>
+    <string name="outcome_undecided">Could not decide</string>
+    <string name="outcome_later">Too early to tell</string>
+    <string name="outcome_no">Did not happen</string>
+    <string name="outcome_yes">Came true</string>
+    <string name="prev">BACK</string>
+    <string name="readMore">Read in full</string>
+    <string name="recent">Latest</string>
+    <string name="records">entries</string>
+    <string name="rolled">Rolled %1$d</string>
+    <string name="save">SAVE</string>
+    <string name="save_hint">The result goes to your decision feed and you can return to it later</string>
+    <string name="save_to_diary">Save to the diary?</string>
+    <string name="saved">Saved to the diary</string>
+    <string name="score_line">%1$d for · %2$d against</string>
+    <string name="sector">Sector %1$d</string>
+    <string name="rune_name_1">Fehu</string>
+    <string name="rune_name_2">Uruz</string>
+    <string name="rune_name_3">Thurisaz</string>
+    <string name="rune_name_4">Ansuz</string>
+    <string name="rune_name_5">Raidho</string>
+    <string name="rune_name_6">Kenaz</string>
+    <string name="rune_name_7">Algiz</string>
+    <string name="rune_name_8">Sowilo</string>
+    <string name="short_dnd">Dice for luck</string>
+    <string name="short_fortuna">Eight sectors</string>
+    <string name="short_list">Pros and cons</string>
+    <string name="short_money">Heads or tails</string>
+    <string name="short_quadrat">Four questions</string>
+    <string name="short_taro">22 major arcana</string>
+    <string name="six_tools">6 tools</string>
+    <string name="sound_off_label">sound off</string>
+    <string name="sound_on_label">sound on</string>
+    <string name="stats_accuracy">Accuracy</string>
+    <string name="stats_days">days</string>
+    <string name="stats_decisions">Decisions</string>
+    <string name="stats_happened">came true</string>
+    <string name="stats_month">this month</string>
+    <string name="stats_streak">Streak</string>
+    <string name="taroHint">The card flips itself · saved to the diary</string>
+    <string name="taroKicker">Reading the major arcana</string>
+    <string name="taroReversed">reversed</string>
+    <string name="taroUpright">upright</string>
+    <string name="today_sub">one decision at a time</string>
+    <string name="verdict_against">AGAINST</string>
+    <string name="verdict_for">FOR</string>
+    <string name="brand_sub">Reshala</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_history">Decisions</string>
+    <string name="nav_about">About</string>
+    <string name="back_to_home">Back to home</string>
+    <string name="taro_full">Open full screen</string>
+    <string name="settings">Settings</string>
+    <string name="sound">Sound</string>
+    <string name="language">Language</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_en">English</string>
+    <string name="about_app">About the app</string>
+    <string name="notif_title">Reshala</string>
+    <string name="notif_channel_name">Reminders</string>
+    <string name="notif_channel_desc">Gentle hints when doubts refuse to leave</string>
+    <string name="notif_1">Doubts will not leave? Pull a card of the day and roll the dice for luck — at least you get to say the stars aligned.</string>
+    <string name="notif_2">When logic goes quiet and intuition hides, roll the dice — the universe loves D&amp;amp;D.</string>
+    <string name="notif_3">Hard choice? The Descartes square saves you from an endless what if.</string>
+    <string name="notif_4">Balance sheet: for when you want things laid out by reasoning, not by feelings.</string>
+    <string name="notif_5">A coin is the most honest adviser once every argument has worn you out.</string>
+    <string name="notif_6">Wheel of fortune: not a strategy, but a great way to start the day with a surprise.</string>
+    <string name="notif_dnd">When logic goes quiet and intuition hides, roll the dice — the universe loves D&amp;amp;D.</string>
+    <string name="notif_r1">The doubts have been piling up all this time… Time to sort them out — open Reshala!</string>
+    <string name="notif_r2">Your tools are bored: the coin is tired of spinning alone, the dice dreams of a roll. Come back — they need a hero!</string>
+    <string name="notif_r3">You have been away so long that the universe stopped sending hints. Let us restore the connection — pull the card of the day!</string>
+    <string name="notif_r4">Doubts seem to have won and hidden your phone. Do not let them — open Reshala and let logic strike back!</string>
+    <string name="notif_r5">The coin is already whispering: come on, just open it! Do not keep it waiting — toss it at least once so the day goes right.</string>
+    <string name="notif_r6">The Descartes square is sad without new dilemmas. Bring it a problem — it will sort everything out, honestly!</string>
+    <string name="notif_r7">Luck does not like being ignored. Take a look inside — maybe today is the day the perfect option shows up.</string>
+    <string name="notif_s1">Your streak almost held… But one day without Reshala and doubts are ahead again. Get back in rhythm — today is a fine day for the Descartes square!</string>
+    <string name="notif_s2">A missed day is not a failure, just a pause for new doubts to gather. Time to sort them: spin the wheel of fortune or open the balance sheet.</string>
+    <string name="notif_s3">Your streak almost became a legend. Let us not bury it over one day — come in, make even a small choice, and the streak is back in line!</string>
+    <string name="notif_s4">The coin remembers your streak and really wants to continue it. One toss and you are back on the wave of right decisions.</string>
+    <string name="notif_s5">The D&amp;amp;D dice already miss your style of rolling. Come back for one round — let luck be with you again.</string>
+    <string name="notif_s6">The balance sheet whispers quietly: I am here, ready to lay it all out. Just a couple of minutes and the day is back under control.</string>
+    <string name="notif_s7">The tarot have prepared a card of the day just for you — do not keep them waiting. One swipe and you are in the streak again!</string>
+    <string name="nav_achievements">Achievements</string>
+    <string name="awards_streak">Streak</string>
+    <string name="awards_total">Total decisions</string>
+    <string name="awards_list">Achievements</string>
+    <string name="awards_streak_days">days in a row</string>
+    <string name="awards_empty">Empty for now — make your first decision and your achievements will appear here.</string>
+    <string name="awards_start">Your streak will live here: decide every day and it will start to grow.</string>
+    <string name="award_toast_title">Achievement unlocked</string>
+    <string name="award_secret_title">Secret achievement</string>
+    <string name="award_secret_hint">The condition is revealed once the achievement is unlocked.</string>
+    <string name="add_note">Add a note…</string>
+    <!-- all_tools_chain -->
+    <string name="award_all_tools_chain_title">«Master of postponing»</string>
+    <string name="award_all_tools_chain_cond">used every tool one after another</string>
+    <string name="award_all_tools_chain_desc">«You are not postponing — you are carefully collecting data. That is the scientific method!»</string>
+    <!-- session_4 -->
+    <string name="award_session_4_title">«Tried everything»</string>
+    <string name="award_session_4_cond">used at least 4 tools in one session</string>
+    <string name="award_session_4_desc">«If one method did not convince you, bring out the heavy artillery. Do you plan wars like this too?»</string>
+    <!-- first_undecided -->
+    <string name="award_first_undecided_title">«In doubt, but doing it»</string>
+    <string name="award_first_undecided_cond">checked the «undecided» box in the square or the list for the first time</string>
+    <string name="award_first_undecided_desc">«Sometimes the best way to stop doubting is to lock the choice in and move on.»</string>
+    <!-- reroll_many -->
+    <string name="award_reroll_many_title">«Persistence is my middle name»</string>
+    <string name="award_reroll_many_cond">re-rolled the dice, the coin, the card or the wheel several times without saving</string>
+    <string name="award_reroll_many_desc">«The decision was made the moment the coin left your hand»</string>
+    <!-- reroll_leave -->
+    <string name="award_reroll_leave_title">«Almost there»</string>
+    <string name="award_reroll_leave_cond">re-rolled several times without saving, then left without saving the result</string>
+    <string name="award_reroll_leave_desc">«Next time the result will certainly suit you.»</string>
+    <!-- coin_yes -->
+    <string name="award_coin_yes_title">«The coin said “yes”, I agreed»</string>
+    <string name="award_coin_yes_cond">marked «came true» when saving the coin result</string>
+    <string name="award_coin_yes_desc">«Trusting chance is a skill too. Just do not let it become your core business process.»</string>
+    <!-- wheel_twice -->
+    <string name="award_wheel_twice_title">«Wheel of fortune: all according to plan»</string>
+    <string name="award_wheel_twice_cond">spun the wheel twice in a row and got the same sector</string>
+    <string name="award_wheel_twice_desc">«Not a coincidence — the universe is hinting: stop spinning.»</string>
+    <!-- taro_note_once -->
+    <string name="award_taro_note_once_title">«Tarot without the mysticism»</string>
+    <string name="award_taro_note_once_cond">pulled the card of the day, wrote a note and never edited it</string>
+    <string name="award_taro_note_once_desc">«A card is a nudge to think, not a prophecy. A rare level of awareness.»</string>
+    <!-- dice_first -->
+    <string name="award_dice_first_title">«D&amp;D dice: critical success in doubting»</string>
+    <string name="award_dice_first_cond">rolled the dice and saved the result without «one more try»</string>
+    <string name="award_dice_first_desc">«In D&amp;D you would have levelled up luck. In life — you levelled up discipline.»</string>
+    <!-- quadrat_full -->
+    <string name="award_quadrat_full_title">«Descartes square: all four corners filled»</string>
+    <string name="award_quadrat_full_cond">filled every side of the square with more than two points</string>
+    <string name="award_quadrat_full_desc">«It is like writing a mini essay for each option. Now you know exactly what you do not want.»</string>
+    <!-- balance_good -->
+    <string name="award_balance_good_title">«Balance sheet: the numbers did not lie»</string>
+    <string name="award_balance_good_cond">marked «good decision» when saving the list result</string>
+    <string name="award_balance_good_desc">«When emotions shout, logic whispers. You have learned to hear the whisper.»</string>
+    <!-- card_7 -->
+    <string name="award_card_7_title">«Card of the day: no gaps»</string>
+    <string name="award_card_7_cond">opened the card of the day 7 days in a row</string>
+    <string name="award_card_7_desc">«Not for predictions, for the ritual. Sometimes the most important thing is to start the day with one action.»</string>
+    <!-- luck_7 -->
+    <string name="award_luck_7_title">«Luck of the day: no gaps»</string>
+    <string name="award_luck_7_cond">rolled the luck dice 7 days in a row</string>
+    <string name="award_luck_7_desc">«Luck loves being noticed. You keep statistics on it — that is already strategy»</string>
+    <!-- card_30 -->
+    <string name="award_card_30_title">«Card of the day: streak master»</string>
+    <string name="award_card_30_cond">opened the card of the day 30 days in a row</string>
+    <string name="award_card_30_desc">«I did not make this nonsense up — the cards said so!»</string>
+    <!-- luck_30 -->
+    <string name="award_luck_30_title">«Luck of the day: streak master»</string>
+    <string name="award_luck_30_cond">rolled the luck dice 30 days in a row</string>
+    <string name="award_luck_30_desc">«I do not live the way the cards fall — I live the way the dice say»</string>
+    <!-- notes_15 -->
+    <string name="award_notes_15_title">«Decision notes: archive of doubts»</string>
+    <string name="award_notes_15_cond">attached notes to at least 15 different results</string>
+    <string name="award_notes_15_desc">«In a month you will read: “Back then I doubted because of this.” And smile.»</string>
+    <!-- day_none -->
+    <string name="award_day_none_title">«Not one option works»</string>
+    <string name="award_day_none_cond">used every tool in one day but marked all results as «did not happen»</string>
+    <string name="award_day_none_desc">«Rejection is a result too. Now you know exactly what you do not want. That is progress.»</string>
+    <!-- future_note -->
+    <string name="award_future_note_title">«Decision for later»</string>
+    <string name="award_future_note_cond">saved a result but marked it «too early / not decided»</string>
+    <string name="award_future_note_desc">«A postponed decision is still a decision. Let the night work on it with you.»</string>
+    <!-- first_launch -->
+    <string name="award_first_launch_title">«First step»</string>
+    <string name="award_first_launch_cond">first launch of the app</string>
+    <string name="award_first_launch_desc">«All great doubts start small. Welcome — here you will be understood.»</string>
+    <!-- first_entry -->
+    <string name="award_first_entry_title">«Diary opened»</string>
+    <string name="award_first_entry_cond">made the first entry in the diary of doubts</string>
+    <string name="award_first_entry_desc">«Paper (well, the screen) endures anything. Even “no idea what to pick — both seem fine”.»</string>
+    <!-- first_day_card -->
+    <string name="award_first_day_card_title">«First card of fate… well, of the day»</string>
+    <string name="award_first_day_card_cond">pulled the card of the day for the first time</string>
+    <string name="award_first_day_card_desc">«The universe has spoken. After that — your call.»</string>
+    <!-- first_luck -->
+    <string name="award_first_luck_title">«Dice brought into play»</string>
+    <string name="award_first_luck_cond">first roll of the luck dice</string>
+    <string name="award_first_luck_desc">«Now your luck has a schedule. Unreliable, but it has one.»</string>
+    <!-- first_money -->
+    <string name="award_first_money_title">«The coin finally got to work»</string>
+    <string name="award_first_money_cond">first coin toss</string>
+    <string name="award_first_money_desc">«Thousands of years of human history — and here it is, serving you. I hope the question was worthy.»</string>
+    <!-- first_dice -->
+    <string name="award_first_dice_title">«Roll the dice»</string>
+    <string name="award_first_dice_cond">first D&amp;D dice roll for a decision</string>
+    <string name="award_first_dice_desc">«Heads or tails… wait, that is the coin. Fine, same idea: chance has already chosen for you.»</string>
+    <!-- first_wheel -->
+    <string name="award_first_wheel_title">«Round and round it goes»</string>
+    <string name="award_first_wheel_cond">first spin of the wheel of fortune</string>
+    <string name="award_first_wheel_desc">«The first spin is the most honest. Then you start chasing “one more time?”.»</string>
+    <!-- first_taro -->
+    <string name="award_first_taro_title">«Tarot: first contact with the mystical»</string>
+    <string name="award_first_taro_cond">first tarot reading</string>
+    <string name="award_first_taro_desc">«The cards do not see the future. They do see that you have known the answer for a long time.»</string>
+    <!-- first_quadrat -->
+    <string name="award_first_quadrat_title">«Descartes, for the occasion»</string>
+    <string name="award_first_quadrat_cond">filled in the Descartes square for the first time</string>
+    <string name="award_first_quadrat_desc">«Four questions — and suddenly it is clear. Descartes, do you know anything about doubts.»</string>
+    <!-- first_list -->
+    <string name="award_first_list_title">«Balance opened»</string>
+    <string name="award_first_list_cond">first balance sheet</string>
+    <string name="award_first_list_desc">«The “pros” column always seems longer until you start writing the second one.»</string>
+    <!-- first_saved -->
+    <string name="award_first_saved_title">«Certificate of decision»</string>
+    <string name="award_first_saved_cond">first saved result</string>
+    <string name="award_first_saved_desc">«Words fly away, screenshots remain. Now your choice officially exists.»</string>
+    <!-- first_note -->
+    <string name="award_first_note_title">«Note made»</string>
+    <string name="award_first_note_cond">first attached note</string>
+    <string name="award_first_note_desc">«In six months you will read this and say: “Why was I so wound up?”.»</string>
+    <!-- streak_3 -->
+    <string name="award_streak_3_title">«First stitch»</string>
+    <string name="award_streak_3_cond">first 3-day streak — card of the day or luck dice</string>
+    <string name="award_streak_3_desc">«Three days in a row is no longer an accident. That is a habit knocking at the door.»</string>
+    <!-- clean_roll_10 -->
+    <string name="award_clean_roll_10_title">«One roll — one life»</string>
+    <string name="award_clean_roll_10_cond">ten random decisions in a row, saved without a single re-roll, on different days</string>
+    <string name="award_clean_roll_10_desc">«Trusting chance ten times — and never suspecting a conspiracy. Philosophers spent lifetimes on this. You did it faster.»</string>
+    <!-- midnight -->
+    <string name="award_midnight_title">«Midnight oracle»</string>
+    <string name="award_midnight_cond">got and saved a random-tool verdict between 00:00 and 00:10 at night</string>
+    <string name="award_midnight_desc">«While the city sleeps, you ask a coin for advice. It appreciates that — and answers in a more mysterious tone.»</string>
+    <string name="pick_language">Choose language</string>
+    <string name="pick_language_hint">The app will speak this language. You can change it later in settings.</string>
 </resources>

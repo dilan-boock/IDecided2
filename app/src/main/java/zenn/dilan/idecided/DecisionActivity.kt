@@ -66,7 +66,7 @@ class DecisionActivity : AppCompatActivity() {
         val date = SimpleDateFormat("dd.MM.yyyy", Locale("ru")).format(Date(e.createdAt))
 
         findViewById<TextView>(R.id.date).text = date
-        findViewById<TextView>(R.id.title).text = e.title
+        findViewById<TextView>(R.id.title).text = zenn.dilan.idecided.model.EntryText.title(this, e)
 
         val tarot = if (e.tool == Tools.TOOL_TARO) Tarot.byIndex(e.cardIndex) else null
         if (tarot != null) {
@@ -91,7 +91,7 @@ class DecisionActivity : AppCompatActivity() {
         } else {
             val meta = zenn.dilan.idecided.model.ToolMeta.list.firstOrNull { it.key == e.tool }
             findViewById<TextView>(R.id.kicker).text = (meta?.let { getString(it.nameRes) } ?: "").uppercase()
-            findViewById<TextView>(R.id.body).text = e.body
+            findViewById<TextView>(R.id.body).text = zenn.dilan.idecided.model.EntryText.body(this, e)
         }
 
         if (e.tool == Tools.TOOL_QUADRAT || e.tool == Tools.TOOL_LIST) {

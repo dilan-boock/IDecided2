@@ -20,10 +20,22 @@ object Prefs {
         sp(context).edit().putBoolean(KEY_MUTED, value).apply()
     }
 
-    fun language(context: Context): String = sp(context).getString(KEY_LANG, "ru") ?: "ru"
+    fun language(context: Context): String {
+        val saved = sp(context).getString(KEY_LANG, null)
+        if (saved != null) return saved
+        val system = systemLanguage(context)
+        sp(context).edit().putString(KEY_LANG, system).apply()
+        return system
+    }
 
+    /** Язык системы при первом запуске: английский — если система англоязычная, иначе русский. */
+    fun systemLanguage(context: Context): String =
+        if (java.util.Locale.getDefault().language.equals("en", ignoreCase = true)) "en" else "ru"
+
+    fun langPicked(context: Context): Boolean = flag(context, "lang_picked")
+    fun setLangPicked(context: Context) = setFlag(context, "lang_picked", true)
     fun setLanguage(context: Context, lang: String) {
-        sp(context).edit().putString(KEY_LANG, lang).apply()
+        sp(context).edit().putString(KEY_LANG, lang).putBoolean("f_lang_picked", true).apply()
     }
 
     fun question(context: Context, tool: String): String =

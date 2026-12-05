@@ -9,6 +9,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import zenn.dilan.idecided.model.EntryText
 import zenn.dilan.idecided.model.ToolMeta
 import zenn.dilan.idecided.model.Tools
 import zenn.dilan.idecided.widget.DockView
@@ -150,14 +151,14 @@ class HistoryActivity : AppCompatActivity() {
                 setPadding((11 * d).toInt(), 0, 0, 0)
             }
             texts.addView(TextView(this).apply {
-                text = entry.title
+                text = EntryText.title(this@HistoryActivity, entry)
                 setTextColor(0xFFE3DCCB.toInt())
                 textSize = 15f
                 maxLines = 1
                 ellipsize = android.text.TextUtils.TruncateAt.END
             })
             texts.addView(TextView(this).apply {
-                val sub = if (meta != null) getString(meta.nameRes) + " · " + entry.body.replace('\n', ' ')
+                val sub = if (meta != null) getString(meta.nameRes) + " · " + EntryText.body(this@HistoryActivity, entry).replace('\n', ' ')
                 else entry.body
                 text = sub
                 setTextColor(ContextCompat.getColor(this@HistoryActivity, R.color.muted))

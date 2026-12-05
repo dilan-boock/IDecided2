@@ -7,6 +7,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import zenn.dilan.idecided.model.Db
+import zenn.dilan.idecided.model.EntryText
 import zenn.dilan.idecided.model.Entry
 import zenn.dilan.idecided.model.ToolMeta
 import zenn.dilan.idecided.model.Tools
@@ -107,14 +108,14 @@ class HistoryPanel(
             setPadding((11 * d).toInt(), 0, 0, 0)
         }
         texts.addView(TextView(activity).apply {
-            text = entry.title
+            text = EntryText.title(activity, entry)
             setTextColor(0xFFE3DCCB.toInt())
             textSize = 15f
             maxLines = 1
             ellipsize = android.text.TextUtils.TruncateAt.END
         })
         texts.addView(TextView(activity).apply {
-            val sub = if (meta != null) activity.getString(meta.nameRes) + " · " + entry.body.replace('\n', ' ')
+            val sub = if (meta != null) activity.getString(meta.nameRes) + " · " + EntryText.body(activity, entry).replace('\n', ' ')
             else entry.body
             text = sub
             setTextColor(ContextCompat.getColor(activity, R.color.muted))

@@ -25,10 +25,10 @@
     <string name="cancel">Отмена</string>
     <string name="card_of_day">Карта дня</string>
     <string name="close"><u>закрыть</u></string>
-    <string name="coin_heads">Орёл. Ясно.</string>
+    <string name="coin_heads">Да</string>
 <string name="sector_label">Сектор %1$d</string>
-    <string name="coin_tails">Решка. Ясно.</string>
-    <string name="coin_maybe">Наверное. Неясно.</string>
+    <string name="coin_tails">Нет</string>
+    <string name="coin_maybe">Наверное</string>
     <string name="delete_entry">Удалить запись</string>
     <string name="note_title">Заметка</string>
     <string name="note_empty">Запишите, как всё прошло: коротким текстом или от руки.</string>
@@ -122,9 +122,9 @@
     <string name="luck_of_day">Удача дня</string>
     <string name="luck_open">Открыть на день</string>
     <string name="luck_roll">БРОСИТЬ</string>
-    <string name="mess1">Похоже, перевешивают минусы.</string>
-    <string name="mess2">Похоже, перевешивают плюсы.</string>
-    <string name="mess3">Баланс идеальный. Решайте сердцем.</string>
+    <string name="mess1">Решать конечно вам, но мы думаем, что вам не стоит этого делать!\n\nМинусы вашего решения перевешивают. Найдите больше плюсов в задуманных вами действиях или направьте вашу энергию в другую сторону</string>
+    <string name="mess2">Чего же вы ждёте и раздумываете? Действуйте!\n\nПлюсы перевешивают все минусы вашего решения. Вперед, к победе коммунизма! (ну и не только его)</string>
+    <string name="mess3">Даже искусственный разум затрудняется давать вам советы.\n\nМинусы и плюсы вашего решения равны. Так что придумайте еще что-нибудь, что поможет качнуться вашим весам в правильную сторону.\n\nИ не забывайте, что пришли вы сюда УЖЕ ЗНАЯ ответ, который хотите получить.</string>
     <string name="methods">РЕЗУЛЬТАТ</string>
     <string name="next">ДАЛЬШЕ</string>
     <string name="no_decisions">Пока пусто. Первое решение появится здесь.</string>
@@ -276,12 +276,12 @@
     <string name="notif_channel_name">Напоминания</string>
     <string name="notif_channel_desc">Мягкие подсказки, когда сомнения не хотят уходить</string>
     <string name="notif_1">Сомнения не хотят уходить? Вытяните карту дня и киньте кубик на удачу — хотя бы будет повод сказать: «Так звёзды сошлись»</string>
-    <string name="notif_2">Если логика молчит, а интуиция прячется, бросьте кубик — Вселенная любит D&amp;D.</string>
+    <string name="notif_2">Если логика молчит, а интуиция прячется, бросьте кубик — Вселенная любит D&amp;amp;D.</string>
     <string name="notif_3">Сложный выбор? Квадрат Декарта спасёт тебя от бесконечного «а если…».</string>
     <string name="notif_4">Лист баланса: когда хочется всё разложить по полочкам, а не по эмоциям.</string>
     <string name="notif_5">Монетка — самый честный советчик, когда все аргументы уже надоели.</string>
     <string name="notif_6">Колесо фортуны: не стратегия, но отличный способ начать день с сюрприза.</string>
-    <string name="notif_dnd">Если логика молчит, а интуиция прячется, бросьте кубик — Вселенная любит D&amp;D.</string>
+    <string name="notif_dnd">Если логика молчит, а интуиция прячется, бросьте кубик — Вселенная любит D&amp;amp;D.</string>
     <string name="notif_r1">Сомнения копились всё это время… Пора их разложить по полочкам — запусти «Решалу»!</string>
     <string name="notif_r2">Твои инструменты заскучали: монетка устала крутиться в одиночестве, кубик мечтает о броске. Вернись — им нужен герой!</string>
     <string name="notif_r3">Ты так долго не открывал приложение, что Вселенная перестала присылать нам подсказки. Давай вернём связь — вытяни карту дня!</string>
@@ -293,7 +293,7 @@
     <string name="notif_s2">Пропущенный день — это не провал, а пауза для накопления новых сомнений. Пора их разобрать: запусти колесо фортуны или лист баланса.</string>
     <string name="notif_s3">Твоя серия чуть не стала легендой. Давай не будем её хоронить из-за одного дня — зайди, сделай хоть маленький выбор, и серия снова в строю!</string>
     <string name="notif_s4">Монетка помнит твою серию и очень хочет её продолжить. Один бросок — и ты снова на волне правильных решений.</string>
-    <string name="notif_s5">Кубик D&amp;D уже скучает по твоему стилю бросков. Вернись на один раунд — пусть удача снова будет с тобой.</string>
+    <string name="notif_s5">Кубик D&amp;amp;D уже скучает по твоему стилю бросков. Вернись на один раунд — пусть удача снова будет с тобой.</string>
     <string name="notif_s6">Лист баланса тихо шепчет: «Я тут, я готов всё разложить». Всего пара минут — и день снова под контролем.</string>
     <string name="notif_s7">Таро уже приготовили карту дня специально для тебя — не заставляй их ждать. Один свайп — и ты снова в серии!</string>
     <string name="nav_achievements">Достижения</string>
@@ -306,4 +306,138 @@
     <string name="award_toast_title">Достижение получено</string>
     <string name="award_secret_title">Секретное достижение</string>
     <string name="award_secret_hint">Условие откроется, когда достижение будет получено.</string>
+    <!-- all_tools_chain -->
+    <string name="award_all_tools_chain_title">«Мастер откладывания»</string>
+    <string name="award_all_tools_chain_cond">использовал все инструменты подряд</string>
+    <string name="award_all_tools_chain_desc">«Ты не откладываешь — ты тщательно собираешь данные. Это научный подход!»</string>
+    <!-- session_4 -->
+    <string name="award_session_4_title">«Всё перепробовал»</string>
+    <string name="award_session_4_cond">за одну сессию использовал минимум 4 инструмента</string>
+    <string name="award_session_4_desc">«Если один способ не убедил, надо взять тяжёлую артиллерию. Ты так и стратегию войны просчитываешь?»</string>
+    <!-- first_undecided -->
+    <string name="award_first_undecided_title">«Сомневаюсь, но делаю»</string>
+    <string name="award_first_undecided_cond">первый раз отметил чек-бокс «неопределённо» в квадрате или листе</string>
+    <string name="award_first_undecided_desc">«Иногда лучший способ перестать сомневаться — просто зафиксировать выбор и пойти дальше.»</string>
+    <!-- reroll_many -->
+    <string name="award_reroll_many_title">«Упорство — второе имя»</string>
+    <string name="award_reroll_many_cond">перекидывал кубик, монетку, карту или колесо несколько раз, не сохраняя решение</string>
+    <string name="award_reroll_many_desc">«Решение принято уже тогда, когда монетка только полетела в небо»</string>
+    <!-- reroll_leave -->
+    <string name="award_reroll_leave_title">«Почти вышло»</string>
+    <string name="award_reroll_leave_cond">перекидывал несколько раз, не сохраняя решение, и вышел, так и не сохранив результат</string>
+    <string name="award_reroll_leave_desc">«В следующий раз результат обязательно устроит.»</string>
+    <!-- coin_yes -->
+    <string name="award_coin_yes_title">«Монетка сказала “да”, я согласился»</string>
+    <string name="award_coin_yes_cond">отметил «сбылось» в сохранении результата монетки</string>
+    <string name="award_coin_yes_desc">«Доверие к случайности — это тоже навык. Главное, чтобы это не стало главным бизнес-процессом.»</string>
+    <!-- wheel_twice -->
+    <string name="award_wheel_twice_title">«Колесо фортуны: всё по плану»</string>
+    <string name="award_wheel_twice_cond">дважды подряд крутил колесо и получил один и тот же сектор</string>
+    <string name="award_wheel_twice_desc">«Это не совпадение, это Вселенная намекает: хватит крутить.»</string>
+    <!-- taro_note_once -->
+    <string name="award_taro_note_once_title">«Таро без мистики»</string>
+    <string name="award_taro_note_once_cond">вытащил карту дня, сделал заметку и больше её не редактировал</string>
+    <string name="award_taro_note_once_desc">«Карта — это импульс к мысли, а не пророчество. Редкий уровень осознанности.»</string>
+    <!-- dice_first -->
+    <string name="award_dice_first_title">«Кубик D&amp;D: критический успех в сомнениях»</string>
+    <string name="award_dice_first_cond">бросил кубик и сохранил результат без «ещё разочка»</string>
+    <string name="award_dice_first_desc">«В D&amp;D ты бы уже прокачал удачу. В жизни — прокачал дисциплину.»</string>
+    <!-- quadrat_full -->
+    <string name="award_quadrat_full_title">«Квадрат Декарта: прописал все 4 угла»</string>
+    <string name="award_quadrat_full_cond">заполнил все стороны квадрата больше чем по два пункта</string>
+    <string name="award_quadrat_full_desc">«Это как написать мини-эссе по каждому варианту. Зато теперь ты точно знаешь, чего не хочешь.»</string>
+    <!-- balance_good -->
+    <string name="award_balance_good_title">«Лист баланса: цифры не соврали»</string>
+    <string name="award_balance_good_cond">отметил «удачное решение» в сохранении результата листа</string>
+    <string name="award_balance_good_desc">«Когда эмоции кричат, логика шепчет. Ты научился слушать шёпот.»</string>
+    <!-- card_7 -->
+    <string name="award_card_7_title">«Карта дня: без пропусков»</string>
+    <string name="award_card_7_cond">открывал карту дня 7 дней подряд</string>
+    <string name="award_card_7_desc">«Не ради предсказаний, а ради ритуала. Иногда самое важное — просто начать день с одного действия.»</string>
+    <!-- luck_7 -->
+    <string name="award_luck_7_title">«Удача дня: без пропусков»</string>
+    <string name="award_luck_7_cond">кидал кубик на удачу дня 7 дней подряд</string>
+    <string name="award_luck_7_desc">«Удача любит, когда её замечают. Ты ведёшь статистику везения — это уже стратегия»</string>
+    <!-- card_30 -->
+    <string name="award_card_30_title">«Карта дня: мастер серии»</string>
+    <string name="award_card_30_cond">открывал карту дня 30 дней подряд</string>
+    <string name="award_card_30_desc">«Не я придумала фигню, а так сказали карты!»</string>
+    <!-- luck_30 -->
+    <string name="award_luck_30_title">«Удача дня: мастер серии»</string>
+    <string name="award_luck_30_cond">кидал кубик на удачу дня 30 дней подряд</string>
+    <string name="award_luck_30_desc">«Живу не как карта ляжет, а как кубик подскажет»</string>
+    <!-- notes_15 -->
+    <string name="award_notes_15_title">«Заметки к решению: архив сомнений»</string>
+    <string name="award_notes_15_cond">прикрепил заметки минимум к 15 разным результатам</string>
+    <string name="award_notes_15_desc">«Через месяц ты сможешь прочитать: «Вот тогда я сомневался вот из‑за этого». И улыбнуться.»</string>
+    <!-- day_none -->
+    <string name="award_day_none_title">«Ни один вариант не нравится»</string>
+    <string name="award_day_none_cond">использовал все инструменты в один день, но пометил все результаты как «не подходит»</string>
+    <string name="award_day_none_desc">«Отрицание — тоже результат. Теперь ты точно знаешь, чего не хочешь. Это уже прогресс.»</string>
+    <!-- future_note -->
+    <string name="award_future_note_title">«Решение на будущее»</string>
+    <string name="award_future_note_cond">сохранил результат, но поставил пометку «пока рано / не решила»</string>
+    <string name="award_future_note_desc">«Отложенное решение — тоже решение. Пусть ночь поработает над этим вместе с тобой.»</string>
+    <!-- first_launch -->
+    <string name="award_first_launch_title">«Первая ступень»</string>
+    <string name="award_first_launch_cond">первый вход в приложение</string>
+    <string name="award_first_launch_desc">«Все великие сомнения начинаются с малого. Добро пожаловать — тут тебя поймут.»</string>
+    <!-- first_entry -->
+    <string name="award_first_entry_title">«Дневник открыт»</string>
+    <string name="award_first_entry_cond">сделал(а) первую запись в дневнике сомнений</string>
+    <string name="award_first_entry_desc">«Бумага (ну, экран) терпит всё. Даже “не знаю, что выбрать — вроде оба хорошо”.»</string>
+    <!-- first_day_card -->
+    <string name="award_first_day_card_title">«Первая карта судьбы… ну, дня»</string>
+    <string name="award_first_day_card_cond">вытянул(а) карту дня первый раз</string>
+    <string name="award_first_day_card_desc">«Вселенная сказала своё слово. Дальше — как знаешь.»</string>
+    <!-- first_luck -->
+    <string name="award_first_luck_title">«Кубик введён в игру»</string>
+    <string name="award_first_luck_cond">первый бросок кубика на удачу дня</string>
+    <string name="award_first_luck_desc">«Теперь у твоей удачи есть график. Ненадёжный, но есть.»</string>
+    <!-- first_money -->
+    <string name="award_first_money_title">«Монетке наконец дали поработать»</string>
+    <string name="award_first_money_cond">первый бросок монетки</string>
+    <string name="award_first_money_desc">«Тысячи лет истории человечества — и вот она, служит тебе. Надеюсь, вопрос был достойный.»</string>
+    <!-- first_dice -->
+    <string name="award_first_dice_title">«Кубик, катись»</string>
+    <string name="award_first_dice_cond">первый бросок кубика D&amp;D для решения</string>
+    <string name="award_first_dice_desc">«Орёл или решка… стоп, это монетка. Ладно, суть та же: случай уже выбрал за тебя.»</string>
+    <!-- first_wheel -->
+    <string name="award_first_wheel_title">«Крутится-вертится»</string>
+    <string name="award_first_wheel_cond">первый спин колеса фортуны</string>
+    <string name="award_first_wheel_desc">«Первый запуск — самый честный. Дальше начнёшь ловить “а можно ещё раз?”.»</string>
+    <!-- first_taro -->
+    <string name="award_first_taro_title">«Таро: первые сношения с мистикой»</string>
+    <string name="award_first_taro_cond">первый расклад таро</string>
+    <string name="award_first_taro_desc">«Карты не видят будущее. Зато видят, что ты уже давно сам(а) знаешь ответ.»</string>
+    <!-- first_quadrat -->
+    <string name="award_first_quadrat_title">«Декарт, к празднику»</string>
+    <string name="award_first_quadrat_cond">первый раз заполнил(а) квадрат Декарта</string>
+    <string name="award_first_quadrat_desc">«Четыре вопроса — и внезапно стало ясно. Декарт знаешь ли что-то о сомнениях.»</string>
+    <!-- first_list -->
+    <string name="award_first_list_title">«Баланс открыт»</string>
+    <string name="award_first_list_cond">первый лист баланса</string>
+    <string name="award_first_list_desc">«Столбик “плюсы” всегда кажется длиннее, пока не начнёшь писать вторую колонку.»</string>
+    <!-- first_saved -->
+    <string name="award_first_saved_title">«Свидетельство о решении»</string>
+    <string name="award_first_saved_cond">первое сохранение результата</string>
+    <string name="award_first_saved_desc">«Слова улетают, скриншоты остаются. Теперь твой выбор официально существует.»</string>
+    <!-- first_note -->
+    <string name="award_first_note_title">«Заметка сделана»</string>
+    <string name="award_first_note_cond">первая прикреплённая заметка</string>
+    <string name="award_first_note_desc">«Через полгода ты прочитаешь это и скажешь: “А чего я так парилась?”.»</string>
+    <!-- streak_3 -->
+    <string name="award_streak_3_title">«Первый стежок»</string>
+    <string name="award_streak_3_cond">первая серия из 3 дней подряд — карта дня или кубик удачи</string>
+    <string name="award_streak_3_desc">«Три дня подряд — уже не случайность. Это привычка стучится в дверь.»</string>
+    <!-- clean_roll_10 -->
+    <string name="award_clean_roll_10_title">«Один бросок — одна жизнь»</string>
+    <string name="award_clean_roll_10_cond">десять случайных решений подряд, сохранённых без единой перекидки, в разные дни</string>
+    <string name="award_clean_roll_10_desc">«Десять раз довериться случаю — и не заподозрить его в заговоре. Философы потратили на это жизни. Ты справился быстрее.»</string>
+    <!-- midnight -->
+    <string name="award_midnight_title">«Полночный оракул»</string>
+    <string name="award_midnight_cond">получил(а) и сохранил(а) вердикт случайного инструмента между 00:00 и 00:10 ночи</string>
+    <string name="award_midnight_desc">«Пока город спит, ты спрашиваешь у монетки совета. Она это ценит — и отвечает более загадочным тоном.»</string>
+    <string name="pick_language">Выберите язык</string>
+    <string name="pick_language_hint">Приложение будет говорить на этом языке. Поменять можно в настройках.</string>
 </resources>
