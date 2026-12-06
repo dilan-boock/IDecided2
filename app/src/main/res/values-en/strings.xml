@@ -143,11 +143,6 @@ Chasing a ghostly prize with all your might" - Noize MC</string>
     <string name="dnd19">You have today + 19 to luck</string>
     <string name="dnd20">You have today + 20 to luck</string>
     <string name="onas1">Greetings!</string>
-    <string name="onas2">My name is Dylan and I am a novice application developer.</string>
-    <string name="onas3">I really hope you enjoyed my first app :)</string>
-    <string name="onas4">I would like to say a special thanks to Risa Swan, who drew all the pictures for this application.</string>
-    <string name="onas5">You can support the project on boosty:</string>
-    <string name="onas6">I\'m waiting at my place, there are a lot of interesting things there.:</string>
     <string name="listH1">Enter the advantages</string>
     <string name="listH2">Enter the cons</string>
     <string name="quH1">What happens if you do this?</string>
@@ -160,10 +155,7 @@ Chasing a ghostly prize with all your might" - Noize MC</string>
     <string name="errorL">Please fill out all the sheets!</string>
     <string name="errorF1">Please fill in the rating!</string>
     <string name="errorF2">Please enter the item!</string>
-    <string name="butAdd">ADD</string>
-    <string name="placIn">Enter the item</string>
     <string name="textIn1">How important is this point to you?</string>
-    <string name="textIn2">1 is not important at all, 5 is very important</string>
     <string name="textIn3">Importance selected:</string>
     <string name="result">The result!</string>
     <string name="streak_format">%d days in a row</string>

@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <zenn.dilan.idecided.widget.SwipeDownSheet
+    <zenn.dilan.diary_of_doubt.widget.SwipeDownSheet
         android:id="@+id/sheetContent"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -144,7 +144,7 @@
                 android:text="@string/save" />
 
         </LinearLayout>
-    </zenn.dilan.idecided.widget.SwipeDownSheet>
+    </zenn.dilan.diary_of_doubt.widget.SwipeDownSheet>
 
     <FrameLayout
         android:id="@+id/overlayHolder"

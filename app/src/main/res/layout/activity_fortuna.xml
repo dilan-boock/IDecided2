@@ -70,7 +70,7 @@
             android:scaleType="fitCenter"
             android:src="@drawable/koleso" />
 
-        <zenn.dilan.idecided.widget.WheelView
+        <zenn.dilan.diary_of_doubt.widget.WheelView
             android:id="@+id/wheelOverlay"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

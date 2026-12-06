@@ -76,7 +76,7 @@
             android:layout_height="match_parent"
             android:background="@color/transparent" />
 
-        <zenn.dilan.idecided.widget.ShuffleView
+        <zenn.dilan.diary_of_doubt.widget.ShuffleView
             android:id="@+id/shuffle"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

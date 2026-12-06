@@ -50,7 +50,7 @@
             android:name=".ReminderReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="zenn.dilan.idecided.DAILY" />
+                <action android:name="zenn.dilan.diary_of_doubt.DAILY" />
             </intent-filter>
         </receiver>
     </application>

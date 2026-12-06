@@ -27,7 +27,7 @@
             android:background="@drawable/field_bg"
             android:fillViewport="true">
 
-            <zenn.dilan.idecided.widget.CanvasView
+            <zenn.dilan.diary_of_doubt.widget.CanvasView
                 android:id="@+id/notePreview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -125,7 +125,7 @@
                 android:textSize="12sp" />
         </LinearLayout>
 
-        <zenn.dilan.idecided.widget.CanvasView
+        <zenn.dilan.diary_of_doubt.widget.CanvasView
             android:id="@+id/noteSketch"
             android:layout_width="match_parent"
             android:layout_height="0dp"

@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "zenn.dilan.idecided"
+    namespace = "zenn.dilan.diary_of_doubt"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "zenn.dilan.idecided"
+        applicationId = "zenn.dilan.diary_of_doubt"
         minSdk = 24
         targetSdk = 36
         versionCode = 4
